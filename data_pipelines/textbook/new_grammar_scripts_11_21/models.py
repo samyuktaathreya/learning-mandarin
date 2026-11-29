@@ -187,6 +187,21 @@ class SentenceNote(ResultsBase):
     sentence = relationship("Sentence", back_populates="notes")
 
 
+class RuleCheck(ResultsBase):
+    """test_by_rule: one rule checked against one sentence, on its own ("does this sentence use
+    this rule?"). Kept apart from sentence_rules so the test never changes the real tags."""
+    __tablename__ = "rule_checks"
+    __table_args__ = (UniqueConstraint("sentence_id", "rule_id", "model"),)
+    id = Column(Integer, primary_key=True)
+    sentence_id = Column(Integer, ForeignKey("sentences.id"), nullable=False, index=True)
+    rule_id = Column(String, ForeignKey("rules.id"), nullable=False, index=True)
+    model = Column(String, nullable=False)
+    verdict = Column(String, nullable=False)       # yes | unsure | no
+    words = Column(JSON, default=list)
+    labelled = Column(Boolean, default=False)      # the sentence is labelled with this rule
+    ai_answer_id = Column(Integer)
+
+
 class OldHint(ResultsBase):
     """What the old pipeline already decided about a sentence (data/archived/sense_choices.csv)."""
     __tablename__ = "old_hints"

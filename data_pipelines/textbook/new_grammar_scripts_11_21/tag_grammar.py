@@ -29,7 +29,7 @@ from .reports import write_reports
 from .text import SentView
 
 TASK = "tag_grammar"
-PROMPT_VERSION = 6
+PROMPT_VERSION = 7
 MAX_TOKENS_TAG = 4000
 SENTENCES_PER_REQUEST = 8
 # The full rule list is the same at the top of every request, sent as a cached system prompt:
@@ -145,7 +145,8 @@ INSTRUCTIONS = (
     "If a sentence uses one of the points a \"Comparing …\" point compares, in the sense its description "
     "gives, tag the \"Comparing …\" point too. One of the compared words is enough; it does not need both.\n"
     "Answer for EVERY point in a sentence's \"Might use\" list, by its number in that list: put it "
-    "under \"yes\" (with the word or words in the sentence that carry it) or under \"no\". Don't skip any.\n"
+    "under \"yes\" (as the number and its id, with the word or words in the sentence that carry it) or "
+    "under \"no\" (the number). Don't skip any.\n"
     "If a sentence clearly uses a grammar point from the list below that is NOT among its "
     "candidates, name it in a few words in \"missing\"; otherwise leave \"missing\" out."
 )
@@ -175,9 +176,10 @@ def build_prompt(group, book, entries, problems=None):
     if problems:
         lines += ["", "Your last answer had problems; fix them:"] + [f"- {p}" for p in problems]
     lines += ["", "Respond with ONLY a JSON object, no other text: "
-              '{"s1": {"yes": {"2": ["在"]}, "no": [1, 3, 4], "meanings": {"3": "a"}, "missing": "…"}}'
-              ' (use the numbers from each sentence\'s "Might use" list; every number goes in "yes" or "no"; '
-              '"meanings" only for the words asked about: word number → option letter)']
+              '{"s1": {"yes": {"2 ASG846EA": ["在"]}, "no": [1, 3, 4], "meanings": {"3": "a"}, "missing": "…"}}'
+              ' (use the numbers from each sentence\'s "Might use" list; in "yes" write the number AND its id; '
+              'every number goes in "yes" or "no"; "meanings" only for the words asked about: '
+              'word number → option letter)']
     return "\n".join(lines)
 
 
@@ -196,19 +198,36 @@ def _in_order(bit, plain):
     return True
 
 
-def _to_id(key, cands):
-    """A candidate's number in the "Might use" list ("2", 2) → its rule id; an id stays an id."""
-    k = re.sub(r"\s", "", str(key))
+SLIPS = {"checked": 0, "slipped": 0}       # "yes" answers whose number and id disagree (this run)
+
+
+def _to_id(key, cands, count=False):
+    """A "Might use" answer → rule id. Accepts "2 ASGxxxx" (number + echoed id), "2", or an id.
+    When the number and the echoed id disagree, the id wins (it names the rule meant) and the
+    disagreement is counted as a numbering slip."""
+    k = str(key).strip()
+    m = re.match(r"^(\d+)\s*[:.=\- ]?\s*(ASG\w+)$", k, re.I)
+    if m:
+        n, rid = int(m.group(1)), m.group(2).upper()
+        by_number = cands[n - 1] if 1 <= n <= len(cands) else None
+        if count:
+            SLIPS["checked"] += 1
+            SLIPS["slipped"] += by_number != rid
+        if by_number != rid:
+            return rid if rid in cands else (by_number or rid)
+        return rid
+    k = re.sub(r"\s", "", k)
     if k.isdigit() and 1 <= int(k) <= len(cands):
         return cands[int(k) - 1]
     return k
 
 
-def _yes_no(part, cands):
-    """(yes: {rule id: words}, no: [rule ids]) from an answer that uses candidate numbers (or ids)."""
+def _yes_no(part, cands, count=False):
+    """(yes: {rule id: words}, no: [rule ids]) from an answer that uses candidate numbers (or ids).
+    count: tally numbering slips (only when the tags are being saved)."""
     yes = part.get("yes")
     if isinstance(yes, dict):
-        yes = {_to_id(k, cands): v for k, v in yes.items()}
+        yes = {_to_id(k, cands, count): v for k, v in yes.items()}
     elif isinstance(part.get("rules"), list):
         yes = {_to_id(r.get("id"), cands): r.get("words", []) for r in part["rules"] if isinstance(r, dict)}
     else:
@@ -272,7 +291,7 @@ def check_part(part, item):
 
 def apply_part(db, run, item, part, model, answer_id):
     s = item["s"]
-    yes, _no = _yes_no(part, item["cands"])
+    yes, _no = _yes_no(part, item["cands"], count=True)
     for rid, words in (yes or {}).items():
         s.rules.append(SentenceRule(rule_id=rid, source="ai", words=list(words or []),
                                     model=model, ai_answer_id=answer_id))
@@ -491,6 +510,9 @@ def main():
             todo = retry
             run.stats["sentences retried"] += len(retry)
 
+        if SLIPS["checked"]:
+            run.stats["saved yes answers with an id echo"] = SLIPS["checked"]
+            run.stats["numbering slips (number and id disagreed; id used)"] = SLIPS["slipped"]
         if args.scope == "trial" and not args.estimate:
             db.flush()
             verify_shortcuts(db, run, book)

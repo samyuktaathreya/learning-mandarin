@@ -35,6 +35,19 @@ Trial, then review:
 3. To compare models: `tag_grammar --redo --model sonnet`. Switching back is free (cached).
 4. `split_words --scope all`, `tag_grammar --scope all`, `set_levels`.
 
+## Test: one rule at a time
+
+`test_by_rule` checks each test rule on its own against its sentences (yes / unsure / no) and
+compares with the current method on the same pairs, without changing the real tags:
+
+```
+python -m data_pipelines.textbook.new_grammar_scripts_11_21.test_by_rule --model sonnet --estimate
+python -m data_pipelines.textbook.new_grammar_scripts_11_21.test_by_rule --model sonnet --batch --wait 120
+python -m data_pipelines.textbook.new_grammar_scripts_11_21.test_by_rule --model haiku --batch --wait 120
+```
+
+Results: `reports/by_rule_test/` (summary.md, rules.csv, label_misses.csv, disagreements.csv).
+
 ## Where things live
 
 | What | Where |

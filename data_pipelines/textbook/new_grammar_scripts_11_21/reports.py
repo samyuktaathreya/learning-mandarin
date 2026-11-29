@@ -26,22 +26,72 @@ def final_tags(db) -> dict[int, set[str]]:
 
 def read_label_review() -> dict:
     """label_review.csv (in the scripts folder): your verdicts on misses.
-    Columns: sentence, label rule, review (debatable / wrong), why. A row with a review is left out
-    of the accuracy score."""
-    from .common import SCRIPT_DIR
+    Columns: sentence, hanzi, label rule, review (debatable / wrong / accepted), why. A row with a
+    review is left out of the accuracy score. Rows are matched by the sentence's text (hanzi), so
+    they survive a database rebuild; a row without hanzi is matched by sentence id."""
+    from .common import SCRIPT_DIR, sentence_key
     path = SCRIPT_DIR / "label_review.csv"
     out = {}
     if path.exists():
         with open(path, encoding="utf-8-sig", newline="") as f:
             for row in csv.DictReader(f):
-                try:
-                    sid = int(row.get("sentence") or "")
-                except ValueError:
-                    continue
                 verdict = (row.get("review") or "").strip()
-                if verdict:
-                    out[(sid, (row.get("label rule") or "").strip())] = verdict
+                rule = (row.get("label rule") or "").strip()
+                if not verdict or not rule:
+                    continue
+                if (row.get("hanzi") or "").strip():
+                    out[(sentence_key(row["hanzi"]), rule)] = verdict
+                else:
+                    try:
+                        out[(int(row.get("sentence") or ""), rule)] = verdict
+                    except ValueError:
+                        continue
     return out
+
+
+def shown_example_keys(db) -> set[str]:
+    """Sentences shown as examples in the tagging prompt (the AI has seen them; never scored)."""
+    from .models import RuleExample, prompt_examples
+    exs_by_rule = defaultdict(list)
+    for ex in db.query(RuleExample).all():
+        exs_by_rule[ex.rule_id].append(ex)
+    return {e.key for exs in exs_by_rule.values() for e in prompt_examples(exs)}
+
+
+def label_scores(db, sentences=None, by_source=None):
+    """Per rule: [scored, found, shown in prompt, set aside], plus the misses
+    [(sentence id, rule id, AI's rules, review verdict)]. Scored = labelled sentences the AI
+    tagged, minus sentences shown as examples in the prompt and misses set aside in
+    label_review.csv."""
+    from .models import Sentence, SentenceRule
+    if sentences is None:
+        sentences = {s.id: s for s in db.query(Sentence).all()}
+    if by_source is None:
+        by_source = defaultdict(lambda: defaultdict(set))
+        for sid, rid, source in db.query(SentenceRule.sentence_id, SentenceRule.rule_id, SentenceRule.source):
+            by_source[sid][source].add(rid)
+    shown = shown_example_keys(db)
+    review = read_label_review()
+    per_rule = defaultdict(lambda: [0, 0, 0, 0])
+    misses = []
+    for sid, srcs in by_source.items():
+        s = sentences.get(sid)
+        if not s or not s.tag_model:
+            continue
+        for rid in srcs.get("label", ()):
+            if s.key in shown:
+                per_rule[rid][2] += 1
+                continue
+            found_it = rid in srcs.get("ai", ())
+            verdict = review.get((s.key, rid)) or review.get((sid, rid), "")
+            if not found_it and verdict:
+                per_rule[rid][3] += 1
+            else:
+                per_rule[rid][0] += 1
+                per_rule[rid][1] += found_it
+            if not found_it:
+                misses.append((sid, rid, " ".join(sorted(srcs.get("ai", ()))), verdict))
+    return per_rule, misses
 
 
 def _write(name, header, rows):
@@ -97,34 +147,9 @@ def write_reports(db, run=None):
                                                            "counts when"], rows)
 
     # krmanik_accuracy.csv + krmanik_misses.csv (labelled sentences the AI has tagged)
-    # Scored: labelled sentences the AI tagged, minus (a) sentences shown as examples in the
-    # tagging prompt (the AI has seen them) and (b) misses you marked in label_review.csv.
-    from .models import RuleExample, prompt_examples
-    exs_by_rule = defaultdict(list)
-    for ex in db.query(RuleExample).all():
-        exs_by_rule[ex.rule_id].append(ex)
-    shown = {e.key for exs in exs_by_rule.values() for e in prompt_examples(exs)}
-    review = read_label_review()
-    per_rule = defaultdict(lambda: [0, 0, 0, 0])     # scored, found, shown in prompt, set aside
-    misses = []
-    for sid, srcs in by_source.items():
-        s = sentences.get(sid)
-        if not s or not s.tag_model:
-            continue
-        for rid in srcs.get("label", ()):
-            if s.key in shown:
-                per_rule[rid][2] += 1
-                continue
-            found_it = rid in srcs.get("ai", ())
-            verdict = review.get((sid, rid), "")
-            if not found_it and verdict:
-                per_rule[rid][3] += 1
-            else:
-                per_rule[rid][0] += 1
-                per_rule[rid][1] += found_it
-            if not found_it:
-                misses.append([sid, s.hanzi, s.english, rid, title(rid),
-                               " ".join(sorted(srcs.get("ai", ()))), verdict])
+    per_rule, raw_misses = label_scores(db, sentences, by_source)
+    misses = [[sid, sentences[sid].hanzi, sentences[sid].english, rid, title(rid), ai_rules, verdict]
+              for sid, rid, ai_rules, verdict in raw_misses]
     rows = sorted(([rid, title(rid), rules[rid].hsk_level if rid in rules else "", n, got,
                     f"{got / n:.0%}" if n else "", shown_n, aside]
                    for rid, (n, got, shown_n, aside) in per_rule.items()),
@@ -134,7 +159,7 @@ def write_reports(db, run=None):
                                  "not scored: shown in prompt", "not scored: set aside in label_review.csv"], rows)
     counts["krmanik_misses.csv"] = _write(
         "krmanik_misses.csv", ["sentence", "hanzi", "english", "label rule", "label title", "AI's rules",
-                               "review (debatable / wrong)"], misses)
+                               "review"], misses)
     total = sum(v[0] for v in per_rule.values())
     found = sum(v[1] for v in per_rule.values())
     below = sum(1 for v in per_rule.values() if v[0] and v[1] / v[0] < 0.9)
