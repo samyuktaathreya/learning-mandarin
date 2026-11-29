@@ -1,0 +1,648 @@
+2026-11-24 22:24:08,448 INFO write_filters: 10/40 AI calls in this chunk
+2026-11-24 22:24:10,611 INFO write_filters: 20/40 AI calls in this chunk
+2026-11-24 22:24:13,712 INFO write_filters: 30/40 AI calls in this chunk
+2026-11-24 22:24:17,160 INFO write_filters: 40/40 AI calls in this chunk
+2026-11-24 22:24:17,389 INFO AI: ASG04ZCI Expressing existence with "you": test {"type": "any_word", "words": ["有", "没有", "在", "不在", "还有", "没"]}
+2026-11-24 22:24:17,447 INFO AI: ASG17BLH Simple "noun + adjective" sentences: test {"type": "any_word", "words": ["很", "太", "非常", "真", "特别", "比较", "挺", "十分", "更", "最", "好", "有点", "有点儿", "多么", "这么", "那么", "极了"]}
+2026-11-24 22:24:17,484 INFO AI: ASG25C48 Polite requests with "qing": test {"type": "any_word", "words": ["请", "请问", "有", "没有", "可以", "可不可以", "能", "能不能", "麻烦", "劳驾", "拜托"]}
+2026-11-24 22:24:17,689 INFO AI: ASG5RWKO Time words and word order: test {"type": "any_word", "words": ["今天", "明天", "昨天", "前天", "后天", "每天", "早上", "上午", "中午", "下午", "晚上", "今晚", "昨晚", "明早", "今早", "早晨", "夜里", "今年", "明年", "去年", "前年", "后年", "每年", "星期", "周", "礼拜", "月", "周末", "下周", "上周", "本周", "现在", "以后", "今后", "刚才", "马上", "小时", "点", "春天", "夏天", "秋天", "冬天", "最近", "平时", "有时候", "一会儿", "年", "日", "号", "天", "星期天", "星期日", "周日", "下个星期", "下个月", "上个月", "上个星期", "这个月", "这个星期", "今晚", "昨夜", "明晚", "从前", "以前", "当时", "那时候", "小时候", "现在", "早", "晚", "常常", "经常", "刚刚", "半夜", "晚饭", "分钟", "秒"]}
+2026-11-24 22:24:17,704 INFO AI: ASG846EA Expressing actions in progress with "zai": test {"type": "any_word", "words": ["在", "正在", "正"]}
+2026-11-24 22:24:17,715 INFO AI: ASG8HVFN Expressing "excessively" with "tai": test {"type": "any_word", "words": ["太", "是"]}
+2026-11-24 22:24:17,722 INFO AI: ASG9LLJU Asking about degree with "duo": test {"type": "any_text", "texts": ["多"]}
+2026-11-24 22:24:17,740 INFO AI: ASG9PQ40 Expressing ability or possibility with "neng": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["能"]}, {"type": "any_word", "words": ["去"]}]}
+2026-11-24 22:24:17,751 INFO AI: ASG9YK09 The "all" adverb "dou": test {"type": "any_word", "words": ["都"]}
+2026-11-24 22:24:17,788 INFO AI: ASGAUCXK Negation of past actions with "meiyou": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["没"]}, {"type": "any_word", "words": ["在"]}]}
+2026-11-24 22:24:17,811 INFO AI: ASGC701A Asking how something is with "zenmeyang": test {"type": "any_word", "words": ["怎么样", "多少", "怎样", "如何", "怎么样呢"]}
+2026-11-24 22:24:17,878 INFO AI: ASGDHC1H Softening speech with "ba": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["吧", "呢"]}, {"type": "any_text", "texts": ["吧", "呢"]}]}
+2026-11-24 22:24:17,893 INFO AI: ASGDTO07 Structure of times (advanced): test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["点"]}, {"type": "any_text", "texts": ["分", "刻", "差", "零"]}]}
+2026-11-24 22:24:17,903 INFO AI: ASGE5Q4J Expressing "now" with "le": test {"type": "any_word", "words": ["了"]}
+2026-11-24 22:24:17,925 INFO AI: ASGE662E The "shi... de" construction for emphasizing details: test {"type": "any_word", "words": ["的", "是", "是不是", "吗", "了"]}
+2026-11-24 22:24:17,935 INFO AI: ASGFR96B Expressing "not anymore" with "le": test {"type": "any_word", "words": ["了"]}
+2026-11-24 22:24:17,945 INFO AI: ASGFYNCL Using the verb "qu": test {"type": "any_word", "words": ["去", "叫"]}
+2026-11-24 22:24:17,954 INFO AI: ASGG25MD The "also" adverb "ye": test {"type": "any_word", "words": ["也"]}
+2026-11-24 22:24:17,993 INFO AI: ASGH2MNO How to do something with "zenme": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["怎么"]}, {"type": "all_in_order", "parts": ["不", "想"]}, {"type": "any_text", "texts": ["不想"]}]}
+2026-11-24 22:24:18,006 INFO AI: ASGI0T9S Measure word "ge": test {"type": "any_word", "words": ["个", "個"]}
+2026-11-24 22:24:18,015 INFO AI: ASGIPYFV Standard negation with "bu": test {"type": "any_text", "texts": ["不", "没"]}
+2026-11-24 22:24:18,032 INFO AI: ASGJ2OJC Before a specific time with "yiqian": test {"type": "any_word", "words": ["以前", "之前", "以先", "前"]}
+2026-11-24 22:24:18,156 INFO AI: ASGL6JOE Counting money: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["多少钱", "一些", "块", "毛", "钱", "元", "角", "分", "块钱"]}, {"type": "all_in_order", "parts": ["多少", "钱"]}, {"type": "any_text", "texts": ["块", "毛", "钱", "一些"]}]}
+2026-11-24 22:24:18,190 INFO AI: ASGL9KQM Measure words in quantity questions: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["几", "多少"]}, {"type": "after_number", "words": ["块", "毛", "角"]}]}
+2026-11-24 22:24:18,208 INFO AI: ASGLRWT8 Expressing existence in a place with "zai": test {"type": "any_word", "words": ["在", "来", "去"]}
+2026-11-24 22:24:18,222 INFO AI: ASGMPZ6D Suggestions with "ba": test {"type": "any_word", "words": ["吧"]}
+2026-11-24 22:24:18,229 INFO AI: ASGN6BBU Structure of times (basic): test {"type": "any_text", "texts": ["点"]}
+2026-11-24 22:24:18,249 INFO AI: ASGOOCVO Expressing possession with "you": test {"type": "any_word", "words": ["有", "没有", "没"]}
+2026-11-24 22:24:18,258 INFO AI: ASGP0KFF Expressing "and" with "he": test {"type": "any_word", "words": ["和"]}
+2026-11-24 22:24:18,271 INFO AI: ASGPNV3Q Negation of "you" with "mei": test {"type": "any_word", "words": ["没有", "没"]}
+2026-11-24 22:24:18,291 INFO AI: ASGQ2AZA Yes-no questions with "ma": test {"type": "any_word", "words": ["吗", "嗎"]}
+2026-11-24 22:24:18,302 INFO AI: ASGQUKJF Age with "sui": test {"type": "any_text", "texts": ["岁"]}
+2026-11-24 22:24:18,310 INFO AI: ASGRBKSL Directional verbs "lai" and "qu": test {"type": "any_text", "texts": ["来", "去", "吧"]}
+2026-11-24 22:24:18,326 INFO AI: ASGRHM0E Expressing a learned skill with "hui": test {"type": "any_word", "words": ["会", "不会", "能", "不能"]}
+2026-11-24 22:24:18,339 INFO AI: ASGRLQGY After a specific time with "yihou": test {"type": "any_word", "words": ["以后", "以後"]}
+2026-11-24 22:24:18,380 INFO AI: ASGT3KF6 Structure of dates: test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["月"]}, {"type": "after_number", "words": ["号", "日", "年"]}]}
+2026-11-24 22:24:18,506 INFO filters (attempt 1): 40/284 handled and saved
+2026-11-24 22:24:23,653 INFO write_filters: 10/40 AI calls in this chunk
+2026-11-24 22:24:27,285 INFO write_filters: 20/40 AI calls in this chunk
+2026-11-24 22:24:30,687 INFO write_filters: 30/40 AI calls in this chunk
+2026-11-24 22:24:36,782 INFO write_filters: 40/40 AI calls in this chunk
+2026-11-24 22:24:36,882 INFO AI: ASGUGWVZ Using the verb "jiao": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["叫", "請", "请", "麻烦", "能", "可以", "帮", "劳驾", "请问", "叫做", "叫作"]}, {"type": "repeat", "shape": "AXA", "middle": ["不"]}]}
+2026-11-24 22:24:36,895 INFO AI: ASGUHQD2 Expressing possession with "de": test {"type": "any_word", "words": ["的", "了"]}
+2026-11-24 22:24:36,903 INFO AI: ASGUN7RX Connecting nouns with "shi": test {"type": "any_text", "texts": ["是", "没"]}
+2026-11-24 22:24:36,928 INFO AI: ASGUNMHU Expressing "not very" with "bu tai": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["不太"]}, {"type": "all_in_order", "parts": ["不", "太"]}]}
+2026-11-24 22:24:36,940 INFO AI: ASGW9737 Expressing "will" with "hui": test {"type": "any_word", "words": ["会", "不会"]}
+2026-11-24 22:24:37,004 INFO AI: ASGWVZ0T Expressing "some" with "yixie": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["一些", "有些", "些", "很", "非常", "一点", "一点儿"]}, {"type": "repeat", "shape": "AXA", "middle": ["不"]}]}
+2026-11-24 22:24:37,017 INFO AI: ASGX0Z0N Indicating location with "zai" before verbs: test {"type": "any_word", "words": ["在", "怎么"]}
+2026-11-24 22:24:37,048 INFO AI: ASGYKDNF Questions with "le ma": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["了吗", "怎么"]}, {"type": "all_in_order", "parts": ["了", "吗"]}]}
+2026-11-24 22:24:37,062 INFO AI: ASG004ZK Indicating a number in excess: test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["多"]}, {"type": "after_number"}]}
+2026-11-24 22:24:37,079 INFO AI: ASG0UFR4 The "shi... de" construction for indicating purpose: test {"type": "all_in_order", "parts": ["是", "的"]}
+2026-11-24 22:24:37,088 INFO AI: ASG3544U Superlative "zui": test {"type": "any_text", "texts": ["最"]}
+2026-11-24 22:24:37,099 INFO AI: ASG3ORNN Verbs preceded by "gei": test {"type": "any_word", "words": ["给"]}
+2026-11-24 22:24:37,254 INFO AI: ASG4D8XB Tag questions with "bu": test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AXA", "middle": ["不"]}, {"type": "repeat", "shape": "AXAB", "middle": ["不"]}, {"type": "repeat", "shape": "ABXAB", "middle": ["不"]}]}
+2026-11-24 22:24:37,267 INFO AI: ASG4NIPB Expressing "even more" with "geng": test {"type": "any_word", "words": ["更", "更加"]}
+2026-11-24 22:24:37,313 INFO AI: ASG5AODR Measure words for verbs: test {"type": "any_of", "tests": [{"type": "after_number", "words": ["遍", "次", "下", "回", "趟", "顿", "场", "眼", "口", "声", "拳", "脚"]}, {"type": "any_word", "words": ["遍", "次", "下", "回", "趟", "听见"]}]}
+2026-11-24 22:24:37,432 INFO AI: ASG6120A Reduplication of measure words: test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AA"}, {"type": "any_word", "words": ["个个", "天天", "家家", "件件", "本本", "次次", "只只", "人人", "年年", "条条", "张张", "位位", "句句", "双双", "杯杯", "课课", "辆辆", "瓶瓶", "口口", "块块", "门门", "场场", "回回", "遍遍", "层层", "间间", "节节", "头头", "盒盒", "碗碗"]}]}
+2026-11-24 22:24:37,449 INFO AI: ASG6KUS5 Expressing "much more" in comparisons: test {"type": "any_word", "words": ["多了", "得多", "很多"]}
+2026-11-24 22:24:37,457 INFO AI: ASG6SPYK Expressing permission with "keyi": test {"type": "any_text", "texts": ["可以"]}
+2026-11-24 22:24:37,466 INFO AI: ASG79STE Degree complement: test {"type": "any_text", "texts": ["得", "极了", "死了", "坏了"]}
+2026-11-24 22:24:37,475 INFO AI: ASG8ICO9 Using "dui" with verbs: test {"type": "any_word", "words": ["对"]}
+2026-11-24 22:24:37,504 INFO AI: ASG8R2V8 Potential complement "-bu dong" for not understanding: test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["不", "懂"]}, {"type": "any_text", "texts": ["不懂"]}]}
+2026-11-24 22:24:37,522 INFO AI: ASG8SI2K Basic comparisons with "bi": test {"type": "any_word", "words": ["比", "一样", "更"]}
+2026-11-24 22:24:37,535 INFO AI: ASG8YTSF The "shi... de" patterns: an overview: test {"type": "any_word", "words": ["是", "的"]}
+2026-11-24 22:24:37,542 INFO AI: ASG90DXK Special cases of "zai" following verbs: test {"type": "any_text", "texts": ["在"]}
+2026-11-24 22:24:37,554 INFO AI: ASG95AL1 Auxiliary verb "yao" and its multiple meanings: test {"type": "any_word", "words": ["要"]}
+2026-11-24 22:24:37,566 INFO AI: ASG9B210 Expressing "about to" with "jiuyao": test {"type": "any_word", "words": ["就", "就要"]}
+2026-11-24 22:24:37,574 INFO AI: ASG9W0UX Negative commands with "bie": test {"type": "any_text", "texts": ["别"]}
+2026-11-24 22:24:37,582 INFO AI: ASGAD070 Expressing "toward" with "wang": test {"type": "any_text", "texts": ["往"]}
+2026-11-24 22:24:37,613 INFO AI: ASGAQV6C Expressing "everything" with "shenme dou": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["什么", "都"]}, {"type": "all_in_order", "parts": ["什么", "也"]}]}
+2026-11-24 22:24:37,621 INFO AI: ASGAY164 Moderating positive adjectives with "hai": test {"type": "any_text", "texts": ["还"]}
+2026-11-24 22:24:37,628 INFO AI: ASGB6L4M Expressing "every" with "mei": test {"type": "any_text", "texts": ["每"]}
+2026-11-24 22:24:37,639 INFO AI: ASGC885D Expressing "really" with "zhen": test {"type": "any_word", "words": ["真"]}
+2026-11-24 22:24:37,679 INFO AI: ASGC8CB8 Modal particle "ne": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["呢"]}, {"type": "all_in_order", "parts": ["不", "要"]}]}
+2026-11-24 22:24:37,748 INFO AI: ASGD7NS3 Asking why with "zenme": test {"type": "any_word", "words": ["怎么"]}
+2026-11-24 22:24:37,757 INFO AI: ASGEB54D Expressing "then" with "jiu": test {"type": "any_word", "words": ["就"]}
+2026-11-24 22:24:37,773 INFO AI: ASGGGIW8 Expressing "from… to…" with "cong… dao…": test {"type": "all_in_order", "parts": ["从", "到"]}
+2026-11-24 22:24:37,781 INFO AI: ASGHC9CA Using_"ji"_to_mean_"several": test {"type": "any_text", "texts": ["几"]}
+2026-11-24 22:24:37,824 INFO filters (attempt 1): 80/284 handled and saved
+2026-11-24 22:24:41,308 INFO write_filters: 10/40 AI calls in this chunk
+2026-11-24 22:24:46,893 INFO write_filters: 20/40 AI calls in this chunk
+2026-11-24 22:24:47,303 INFO write_filters: 30/40 AI calls in this chunk
+2026-11-24 22:24:50,879 INFO write_filters: 40/40 AI calls in this chunk
+2026-11-24 22:24:51,043 INFO AI: ASGI2OAG Verbs that take double objects: test {"type": "any_word", "words": ["问", "叫", "告诉", "给", "送", "送给", "借", "发给", "骗", "教", "还", "借给", "寄", "寄给", "带给", "递给", "交给", "租", "赔", "找", "收", "罚", "付", "通知", "回答", "称", "喊", "说", "买给", "卖给", "拿给", "写给", "带", "传给", "介绍", "祝", "麻烦", "欠", "奖励", "输", "赢", "打", "还给", "留给", "递", "发", "推荐", "分", "报告", "托", "求", "请教", "拿", "教给", "转给", "让", "叫做"]}
+2026-11-24 22:24:51,051 INFO AI: ASGI96BQ Expressing distance with "li": test {"type": "any_text", "texts": ["离"]}
+2026-11-24 22:24:51,074 INFO AI: ASGIRILI Continuation with "hai": test {"type": "any_word", "words": ["还", "还是", "还在", "还没", "还不", "还没有"]}
+2026-11-24 22:24:51,093 INFO AI: ASGIVZJU Negative commands with "buyao": test {"type": "any_word", "words": ["不要", "别", "不用", "甭", "勿"]}
+2026-11-24 22:24:51,107 INFO AI: ASGIZQJ2 Expressing "again" in the future with "zai": test {"type": "any_word", "words": ["再"]}
+2026-11-24 22:24:51,119 INFO AI: ASGJBZKC Expressing "and also" with "hai": test {"type": "any_word", "words": ["还", "也"]}
+2026-11-24 22:24:51,133 INFO AI: ASGJQU93 Using "hao" to mean "easy": test {"type": "any_text", "texts": ["好"]}
+2026-11-24 22:24:51,139 INFO AI: ASGK904U Ordinal numbers with "di": test {"type": "any_text", "texts": ["第"]}
+2026-11-24 22:24:51,156 INFO AI: ASGKITRZ Expressing earliness with "jiu": test {"type": "any_word", "words": ["就", "早就"]}
+2026-11-24 22:24:51,166 INFO AI: ASGLFX54 Using "dao" to mean "to go to": test {"type": "any_word", "words": ["到"]}
+2026-11-24 22:24:51,176 INFO AI: ASGLHAV3 Expressing "for" with "gei": test {"type": "any_word", "words": ["给"]}
+2026-11-24 22:24:51,186 INFO AI: ASGLQKD2 Modifying nouns with phrase + "de": test {"type": "any_word", "words": ["的"]}
+2026-11-24 22:24:51,205 INFO AI: ASGMMHTQ Verbs followed by "gei": test {"type": "any_text", "texts": ["给"]}
+2026-11-24 22:24:51,225 INFO AI: ASGNGEU8 Expressing "about to happen" with "le": test {"type": "all_of", "tests": [{"type": "any_word", "words": ["了"]}, {"type": "any_word", "words": ["快", "快要", "要", "就要", "就快"]}]}
+2026-11-24 22:24:51,254 INFO AI: ASGNNMST Result complements: test {"type": "any_text", "texts": ["好", "错", "晚", "坏", "饱", "懂", "到", "倒", "走", "掉", "会", "完", "见", "开", "住", "干净", "清楚", "清", "净", "对", "成", "满", "累", "破", "醒", "死", "光", "熟", "早", "慢", "快", "多", "少", "高", "低", "大", "小", "短", "长", "远", "近", "碎", "湿", "脏", "空", "给", "上", "下", "出", "起", "过", "回", "进", "透", "烂", "紧", "准", "齐"]}
+2026-11-24 22:24:51,261 INFO AI: ASGNQUC1 Result complement "-wan" for finishing: test {"type": "any_text", "texts": ["完"]}
+2026-11-24 22:24:51,272 INFO AI: ASGNVE15 Expressing "together" with "yiqi": test {"type": "any_word", "words": ["一起"]}
+2026-11-24 22:24:51,284 INFO AI: ASGNXI27 Expressing "already" with "yijing": test {"type": "any_word", "words": ["已经", "已"]}
+2026-11-24 22:24:51,292 INFO AI: ASGOIDEO Aspect particle "zhe": test {"type": "any_text", "texts": ["着", "著"]}
+2026-11-24 22:24:51,307 INFO AI: ASGP69JD Using "guo" with "le": test {"type": "all_in_order", "parts": ["过", "了"]}
+2026-11-24 22:24:51,328 INFO AI: ASGPM3MY Expressing "a little too" with "you dian": test {"type": "any_word", "words": ["有点", "有一点", "有点儿", "有一点儿"]}
+2026-11-24 22:24:51,361 INFO AI: ASGPS9NY Using the verb "xing": test {"type": "any_text", "texts": ["姓"]}
+2026-11-24 22:24:51,367 INFO AI: ASGQGV3P Expressing experiences with "guo": test {"type": "any_text", "texts": ["过"]}
+2026-11-24 22:24:51,407 INFO AI: ASGSJYZ2 Tag questions with "ma": test {"type": "any_word", "words": ["吗", "嘛", "么", "不好", "好不好", "对不对", "是不是", "可不可以", "行吗", "行不行", "好吧", "对吧", "是吧", "可以吧"]}
+2026-11-24 22:24:51,424 INFO AI: ASGT1CIR Expressing "already" with "dou": test {"type": "all_in_order", "parts": ["都", "了"]}
+2026-11-24 22:24:51,443 INFO AI: ASGTDUJO Cause and effect with "yinwei" and "suoyi": test {"type": "any_word", "words": ["因为", "所以", "因此", "因為"]}
+2026-11-24 22:24:51,453 INFO AI: ASGVT2KN Expressing "be going to" with "yao": test {"type": "any_word", "words": ["要"]}
+2026-11-24 22:24:51,460 INFO AI: ASGWCESP Verbing briefly with "yixia": test {"type": "any_text", "texts": ["一下"]}
+2026-11-24 22:24:51,467 INFO AI: ASGWN185 Expressing "when" with "de shihou": test {"type": "any_text", "texts": ["时候", "時候"]}
+2026-11-24 22:24:51,476 INFO AI: ASGWNEYM Emphasizing quantity with "dou": test {"type": "any_word", "words": ["都"]}
+2026-11-24 22:24:51,483 INFO AI: ASGWNGEP Result complements "-dao" and "-jian": test {"type": "any_text", "texts": ["到", "见"]}
+2026-11-24 22:24:51,499 INFO AI: ASGXHQEF Expressing "every time" with "mei" and "dou": test {"type": "all_in_order", "parts": ["每", "都"]}
+2026-11-24 22:24:51,516 INFO AI: ASGXI560 Expressing "although" with "suiran" and "danshi": test {"type": "any_word", "words": ["虽然", "虽", "尽管", "虽说"]}
+2026-11-24 22:24:51,532 INFO AI: ASGXVEAR Wanting to do something with "yao": test {"type": "any_word", "words": ["要", "想", "想要"]}
+2026-11-24 22:24:51,545 INFO AI: ASGY21RK Emphasis with "jiushi": test {"type": "any_word", "words": ["就是", "就"]}
+2026-11-24 22:24:51,663 INFO AI: ASGYC77J Reduplication of verbs: test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AA"}, {"type": "repeat", "shape": "ABAB"}, {"type": "repeat", "shape": "AXA", "middle": ["一", "了"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:24:51,680 INFO AI: ASGZ8OIF Expressing "stop doing" with "bie… le": test {"type": "all_in_order", "parts": ["别", "了"]}
+2026-11-24 22:24:51,720 INFO filters (attempt 1): 120/284 handled and saved
+2026-11-24 22:24:56,172 INFO write_filters: 10/40 AI calls in this chunk
+2026-11-24 22:24:56,751 INFO write_filters: 20/40 AI calls in this chunk
+2026-11-24 22:25:01,461 INFO write_filters: 30/40 AI calls in this chunk
+2026-11-24 22:25:02,134 INFO write_filters: 40/40 AI calls in this chunk
+2026-11-24 22:25:02,277 INFO AI: ASGZH7K3 Affirmative-negative question: test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AXA", "middle": ["不", "没"]}, {"type": "repeat", "shape": "AXAB", "middle": ["不", "没"]}, {"type": "repeat", "shape": "ABXAB", "middle": ["不", "没"]}]}
+2026-11-24 22:25:02,286 INFO AI: ASG11DA8 Expressing "through" with "jingguo": test {"type": "any_text", "texts": ["经过"]}
+2026-11-24 22:25:02,300 INFO AI: ASG13ALM Expressing "every" with question words: test {"type": "all_of", "tests": [{"type": "any_word", "words": ["都", "也"]}, {"type": "any_word", "words": ["谁", "哪儿", "哪里", "哪", "哪个", "哪些", "哪边", "什么", "什么时候", "多少", "怎么", "怎样", "如何", "几", "多久", "多"]}]}
+2026-11-24 22:25:02,308 INFO AI: ASG1PTJX Result complement "-xiaqu": test {"type": "any_text", "texts": ["下去"]}
+2026-11-24 22:25:02,316 INFO AI: ASG2UB2B Using "ba" sentences: test {"type": "any_word", "words": ["把"]}
+2026-11-24 22:25:02,324 INFO AI: ASG2ZC5S Simultaneous tasks with "yibian": test {"type": "any_word", "words": ["一边"]}
+2026-11-24 22:25:02,330 INFO AI: ASG35T4H Expressing "difficult" with "nan": test {"type": "any_text", "texts": ["难"]}
+2026-11-24 22:25:02,339 INFO AI: ASG3WTCJ Expressing lateness with "cai": test {"type": "any_word", "words": ["才"]}
+2026-11-24 22:25:02,371 INFO AI: ASG49889 Expressing "about" with "guanyu": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["关于"]}, {"type": "repeat", "shape": "AA"}]}
+2026-11-24 22:25:02,378 INFO AI: ASG4NDHB Using "youde" to mean "some": test {"type": "any_text", "texts": ["有的"]}
+2026-11-24 22:25:02,388 INFO AI: ASG5DG95 Expressing_comparable_degree_with_"you": test {"type": "any_word", "words": ["有"]}
+2026-11-24 22:25:02,397 INFO AI: ASG5MOMM Structural particle "de": test {"type": "any_word", "words": ["的", "得", "地"]}
+2026-11-24 22:25:02,424 INFO AI: ASG5T7XC Causative verbs: test {"type": "any_word", "words": ["让", "叫", "请", "使", "令", "教", "派", "催", "逼", "迫使", "允许", "邀请", "要求", "劝", "求", "禁止", "让给"]}
+2026-11-24 22:25:02,456 INFO AI: ASG64E96 Expressing "even more" with "geng" or "hai": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["比", "更"]}, {"type": "all_in_order", "parts": ["比", "还"]}, {"type": "all_in_order", "parts": ["比", "再"]}, {"type": "all_in_order", "parts": ["比", "更加"]}]}
+2026-11-24 22:25:02,473 INFO AI: ASG69RR8 Expressing ongoing duration with double "le": test {"type": "all_in_order", "parts": ["了", "了"]}
+2026-11-24 22:25:02,482 INFO AI: ASG6HYOU Expressing "or" in statements: test {"type": "any_word", "words": ["或者", "或"]}
+2026-11-24 22:25:02,489 INFO AI: ASG700A5 Expressing "finally" with "zhongyu": test {"type": "any_word", "words": ["终于"]}
+2026-11-24 22:25:02,497 INFO AI: ASG72HKP Expressing "rather" with "bijiao": test {"type": "any_word", "words": ["比较"]}
+2026-11-24 22:25:02,522 INFO AI: ASG7ED89 Expressing "some" with question words: test {"type": "any_word", "words": ["哪儿", "哪里", "谁", "什么", "什么时候", "哪", "几", "怎么", "怎样", "多少", "为什么", "哪个", "哪些"]}
+2026-11-24 22:25:02,530 INFO AI: ASG7UE4H Expressing "more and more" with "yuelaiyue": test {"type": "any_word", "words": ["越来越"]}
+2026-11-24 22:25:02,541 INFO AI: ASG8LWBJ Direction complement: test {"type": "any_text", "texts": ["来", "去", "上", "下", "进", "出", "回", "过", "起", "卧室"]}
+2026-11-24 22:25:02,561 INFO AI: ASG920B7 Expressing "compared with" using "gen": test {"type": "all_in_order", "parts": ["跟", "比"]}
+2026-11-24 22:25:02,576 INFO AI: ASG98C1A Expressing "as long as" with "zhiyao": test {"type": "any_word", "words": ["只要"]}
+2026-11-24 22:25:02,592 INFO AI: ASG9E9A6 Expressing "only after" with "cai": test {"type": "any_word", "words": ["才"]}
+2026-11-24 22:25:02,609 INFO AI: ASG9K0F8 Appearance with "kanqilai": test {"type": "any_text", "texts": ["看起来", "看上去", "看去来"]}
+2026-11-24 22:25:02,642 INFO AI: ASGA8NIB Offering choices with "haishi": test {"type": "any_word", "words": ["还是"]}
+2026-11-24 22:25:02,661 INFO AI: ASGAC619 Alternative existential sentences: test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["着"]}, {"type": "any_word", "words": ["是"]}]}
+2026-11-24 22:25:02,677 INFO AI: ASGB44F6 Expressing "the more... the more..." with "yue… yue…": test {"type": "all_in_order", "parts": ["越", "越"]}
+2026-11-24 22:25:02,687 INFO AI: ASGC06N0 Basic comparisons with "yiyang": test {"type": "any_word", "words": ["一样"]}
+2026-11-24 22:25:02,694 INFO AI: ASGC6E1C Expressing "all the way until" with "zhidao": test {"type": "any_text", "texts": ["直到"]}
+2026-11-24 22:25:02,701 INFO AI: ASGCPJPQ Potential complement: test {"type": "any_text", "texts": ["得", "不"]}
+2026-11-24 22:25:02,779 INFO AI: ASGDHE8S Reduplication of adjectives: test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AA"}, {"type": "repeat", "shape": "ABAB"}, {"type": "any_word", "words": ["一下"]}]}
+2026-11-24 22:25:02,795 INFO AI: ASGDUZ55 Expressing_"as_one_likes"_with_"jiu": test {"type": "all_in_order", "parts": ["想", "就"]}
+2026-11-24 22:25:02,808 INFO AI: ASGEAH5M Basic comparisons with "meiyou": test {"type": "any_word", "words": ["没有", "没"]}
+2026-11-24 22:25:02,817 INFO AI: ASGGH7RR Intensifying with "duo": test {"type": "any_word", "words": ["多"]}
+2026-11-24 22:25:02,842 INFO AI: ASGGIVT0 Expressing "if... then..." with "ruguo... jiu...": test {"type": "any_word", "words": ["如果", "假如", "要是", "假设", "若", "倘若", "如"]}
+2026-11-24 22:25:02,854 INFO AI: ASGGL59D Expressing "when" with "shi": test {"type": "any_word", "words": ["时", "时候"]}
+2026-11-24 22:25:02,863 INFO AI: ASGHF9F1 Using "bei" sentences: test {"type": "any_word", "words": ["被"]}
+2026-11-24 22:25:02,876 INFO AI: ASGHFPGG Expressing "except" and "in addition" with "chule… yiwai": test {"type": "any_word", "words": ["除了", "除"]}
+2026-11-24 22:25:02,884 INFO AI: ASGI2KHC Inability with "mei banfa": test {"type": "any_text", "texts": ["办法"]}
+2026-11-24 22:25:02,913 INFO filters (attempt 1): 160/284 handled and saved
+2026-11-24 22:25:07,729 INFO write_filters: 10/40 AI calls in this chunk
+2026-11-24 22:25:11,220 INFO write_filters: 20/40 AI calls in this chunk
+2026-11-24 22:25:13,132 INFO write_filters: 30/40 AI calls in this chunk
+2026-11-24 22:25:16,624 INFO write_filters: 40/40 AI calls in this chunk
+2026-11-24 22:25:16,652 INFO AI: ASGID0E8 Special verbs with "hen": test {"type": "any_word", "words": ["很"]}
+2026-11-24 22:25:16,660 INFO AI: ASGII66E Using "always" as a complaint with "laoshi": test {"type": "any_word", "words": ["老是", "老"]}
+2026-11-24 22:25:16,680 INFO AI: ASGJ36VN Expressing duration with "le": test {"type": "all_of", "tests": [{"type": "any_word", "words": ["了"]}, {"type": "any_of", "tests": [{"type": "after_number"}, {"type": "any_word", "words": ["半", "很久", "好久", "多久", "一会儿", "会儿", "时间", "长时间", "多长时间", "整天", "整晚", "整整"]}]}]}
+2026-11-24 22:25:16,692 INFO AI: ASGJDV3Y Expressing "only if" with "zhiyou": test {"type": "any_word", "words": ["只有", "才", "才是"]}
+2026-11-24 22:25:16,708 INFO AI: ASGLJM55 Sequencing with "xian" and "zai": test {"type": "any_word", "words": ["先", "再说", "先把", "先是"]}
+2026-11-24 22:25:16,714 INFO AI: ASGMAFSX Turning adjectives into adverbs: test {"type": "any_word", "words": ["地"]}
+2026-11-24 22:25:16,720 INFO AI: ASGN1JR5 Expressing "again" in the past with "you": test {"type": "any_word", "words": ["又"]}
+2026-11-24 22:25:16,746 INFO AI: ASGN4VUU Expressing "if" with "ruguo... dehua": test {"type": "any_word", "words": ["如果", "的话", "要是", "假如", "假设", "倘若", "若", "就", "别", "有", "有空", "有事"]}
+2026-11-24 22:25:16,756 INFO AI: ASGN8C8R Expressing "only" with "zhi": test {"type": "any_word", "words": ["只"]}
+2026-11-24 22:25:16,776 INFO AI: ASGNKKP6 Adjectives with "name" and "zheme": test {"type": "any_word", "words": ["这么", "那么", "这麽", "那麽", "这样", "那样", "这么样", "那么样"]}
+2026-11-24 22:25:16,786 INFO AI: ASGOUD8U Approximating with sequential numbers: test {"type": "any_text", "texts": ["一两", "一二", "二三", "两三", "三四", "四五", "五六", "六七", "七八", "八九", "九十", "三五", "十几", "几十"]}
+2026-11-24 22:25:16,794 INFO AI: ASGP000J Expressing "all along" with "yizhi": test {"type": "any_word", "words": ["一直"]}
+2026-11-24 22:25:16,805 INFO AI: ASGPFUM2 Expressing "both A and B" with "you": test {"type": "all_in_order", "parts": ["又", "又"]}
+2026-11-24 22:25:16,814 INFO AI: ASGPVFU1 In the future in general with "yihou": test {"type": "any_word", "words": ["以后", "以後"]}
+2026-11-24 22:25:16,824 INFO AI: ASGQ1KOY Expressing "just now" with "gangcai": test {"type": "any_word", "words": ["刚才", "刚刚", "刚"]}
+2026-11-24 22:25:16,847 INFO AI: ASGQGJXT Expressing purpose with "weile": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["为了", "是为了", "是因为", "因为"]}, {"type": "any_text", "texts": ["为了", "為了"]}]}
+2026-11-24 22:25:16,860 INFO AI: ASGQXARS Expressing "towards" with "xiang": test {"type": "any_word", "words": ["向", "朝", "往"]}
+2026-11-24 22:25:16,873 INFO AI: ASGSVF28 Expressing duration of inaction: test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["没"]}, {"type": "any_word", "words": ["上次"]}]}
+2026-11-24 22:25:16,885 INFO AI: ASGSZ0HP Expressing "with" with "gen": test {"type": "any_word", "words": ["跟", "见面"]}
+2026-11-24 22:25:16,892 INFO AI: ASGT185D Change of state with "le": test {"type": "any_word", "words": ["了"]}
+2026-11-24 22:25:16,908 INFO AI: ASGTYJ3E Expressing "not only... but also" with "budan... erqie...": test {"type": "any_word", "words": ["不但", "不仅", "不光", "不只", "不单", "不僅", "而且"]}
+2026-11-24 22:25:16,918 INFO AI: ASGUQ861 Expressing "not even one": test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["一"]}, {"type": "any_word", "words": ["也", "都"]}]}
+2026-11-24 22:25:16,935 INFO AI: ASGV01X9 Expressing "should" with "yinggai": test {"type": "any_word", "words": ["应该", "應該", "应当", "應當", "该", "該"]}
+2026-11-24 22:25:16,946 INFO AI: ASGVCWLU Expressing "before" in general with "yiqian": test {"type": "any_word", "words": ["以前"]}
+2026-11-24 22:25:16,954 INFO AI: ASGVME5V Adjectives with "-ji le": test {"type": "any_text", "texts": ["极了"]}
+2026-11-24 22:25:16,964 INFO AI: ASGVUFKX Modifying nouns with adjective + "de": test {"type": "any_word", "words": ["的"]}
+2026-11-24 22:25:17,001 INFO AI: ASGX298Z Expressing "then…" with "name": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["那", "那么"]}, {"type": "after_number", "words": ["年"]}]}
+2026-11-24 22:25:17,017 INFO AI: ASGXJPJS Expressing "always" with "zongshi": test {"type": "any_word", "words": ["总是", "老是"]}
+2026-11-24 22:25:17,026 INFO AI: ASGY0UDC Sequencing past events with "houlai": test {"type": "any_word", "words": ["后来"]}
+2026-11-24 22:25:17,043 INFO AI: ASGYW5RS Using "cai" for small numbers: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["才"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:25:17,051 INFO AI: ASG0D90L Expressing the unexpected with "jingran": test {"type": "any_text", "texts": ["竟"]}
+2026-11-24 22:25:17,071 INFO AI: ASG0EQQJ Expressing not knowing how to do something using "hao": test {"type": "all_in_order", "parts": ["不知道", "好"]}
+2026-11-24 22:25:17,093 INFO AI: ASG0NDS6 Expressing "no matter" with "buguan": test {"type": "any_word", "words": ["不管", "不论", "无论", "不管是"]}
+2026-11-24 22:25:17,106 INFO AI: ASG19S1M Using "de" (modal particle): test {"type": "any_word", "words": ["的"]}
+2026-11-24 22:25:17,117 INFO AI: ASG1CCAP Expressing "until" with "dao": test {"type": "any_word", "words": ["到"]}
+2026-11-24 22:25:17,127 INFO AI: ASG1CEA8 Expressing "to come from" with "laizi": test {"type": "any_text", "texts": ["来自"]}
+2026-11-24 22:25:17,132 INFO AI: ASG1NAXO Approximations with "chabuduo": test {"type": "any_text", "texts": ["差不多", "差不離", "差不齐", "差不多少"]}
+2026-11-24 22:25:17,141 INFO AI: ASG1RE80 Expressing contrariness with "dao": test {"type": "any_word", "words": ["倒"]}
+2026-11-24 22:25:17,168 INFO AI: ASG2KQZI Expressing "in addition" with "lingwai": test {"type": "any_word", "words": ["另外", "不", "不要", "没", "太", "再", "经常", "提供"]}
+2026-11-24 22:25:17,176 INFO AI: ASG35CD7 Expressing "had better" with "zuihao": test {"type": "any_text", "texts": ["最好"]}
+2026-11-24 22:25:17,198 INFO filters (attempt 1): 200/284 handled and saved
+2026-11-24 22:25:27,482 INFO write_filters: 10/40 AI calls in this chunk
+2026-11-24 22:25:27,495 INFO write_filters: 20/40 AI calls in this chunk
+2026-11-24 22:25:30,240 INFO write_filters: 30/40 AI calls in this chunk
+2026-11-24 22:25:30,988 INFO write_filters: 40/40 AI calls in this chunk
+2026-11-24 22:25:31,013 INFO AI: ASG3ROPY Expressing "it seems" with "haoxiang": test {"type": "any_text", "texts": ["好像", "好象"]}
+2026-11-24 22:25:31,019 INFO AI: ASG49BE6 Expressing "enough" with "gou": test {"type": "any_text", "texts": ["够"]}
+2026-11-24 22:25:31,029 INFO AI: ASG4FB55 Expressing "and then" with "yushi": test {"type": "any_word", "words": ["于是", "因此", "已经"]}
+2026-11-24 22:25:31,075 INFO AI: ASG4GVRX Separable verb: test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["面", "婚", "歉", "觉", "饭", "会", "澡", "歌", "舞", "泳", "步", "假", "忙", "架", "班", "课", "气", "业", "试", "离", "握手", "鞠躬", "排队", "请客", "打工", "毕业", "生病", "散步"]}, {"type": "any_word", "words": ["天", "见", "聊", "吃", "睡", "开", "洗", "跳", "唱", "帮", "请", "打", "考", "上", "下", "排", "搬", "旅游", "留学"]}]}
+2026-11-24 22:25:31,085 INFO AI: ASG5C89R Combining verbs with "bing": test {"type": "any_word", "words": ["并", "并且", "并而"]}
+2026-11-24 22:25:31,111 INFO AI: ASG6509E Explaining purpose with "wei... er...": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["为", "而"]}, {"type": "all_in_order", "parts": ["为了", "而"]}, {"type": "all_in_order", "parts": ["为着", "而"]}]}
+2026-11-24 22:25:31,118 INFO AI: ASG6B21A Expressing "as a result" with "jieguo": test {"type": "any_word", "words": ["结果"]}
+2026-11-24 22:25:31,124 INFO AI: ASG6ESWW Expressing "almost" using "chadian": test {"type": "any_text", "texts": ["差点", "差一点", "差点儿"]}
+2026-11-24 22:25:31,135 INFO AI: ASG6F157 Expressing "originally" with "benlai": test {"type": "any_word", "words": ["本来"]}
+2026-11-24 22:25:31,154 INFO AI: ASG6ZI8L Expressing "no matter" with "wulun": test {"type": "any_word", "words": ["无论", "不论", "不管", "无论如何"]}
+2026-11-24 22:25:31,172 INFO AI: ASG765HD Expressing "it depends" with "kan": test {"type": "any_word", "words": ["要看", "得看", "要", "得", "看"]}
+2026-11-24 22:25:31,226 INFO AI: ASG7AUNJ Using "zhe" when "verbing away": test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AXA", "middle": ["着"]}, {"type": "repeat", "shape": "ABXAB", "middle": ["着"]}]}
+2026-11-24 22:25:31,232 INFO AI: ASG7D4EC Expressing "multiples" with "bei": test {"type": "any_word", "words": ["倍"]}
+2026-11-24 22:25:31,261 INFO AI: ASG84RE9 Expressing fractions with "fenzhi": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["分之"]}, {"type": "any_word", "words": ["分之"]}, {"type": "all_in_order", "parts": ["分", "之"]}]}
+2026-11-24 22:25:31,286 INFO AI: ASG8GSXY Using "ye" and "dou" together: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["也都"]}, {"type": "all_in_order", "parts": ["也", "都"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:25:31,293 INFO AI: ASG8KUHG Expressing "always" with "conglai": test {"type": "any_word", "words": ["从来"]}
+2026-11-24 22:25:31,338 INFO AI: ASG8NM5E Expressing "never" with "conglai": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["从来", "从不", "从没", "从没有", "从未"]}, {"type": "all_in_order", "parts": ["从", "不"]}, {"type": "all_in_order", "parts": ["从", "没"]}, {"type": "all_in_order", "parts": ["从", "没有"]}, {"type": "any_text", "texts": ["从来", "从不", "从没", "从未"]}]}
+2026-11-24 22:25:31,354 INFO AI: ASG98FZK Using "lai" as a dummy verb: test {"type": "any_word", "words": ["来", "谁", "怎么"]}
+2026-11-24 22:25:31,365 INFO AI: ASG9B0M8 Doing something less with "shao": test {"type": "any_word", "words": ["少"]}
+2026-11-24 22:25:31,378 INFO AI: ASG9B1E3 Expressing "through" with "tongguo": test {"type": "any_text", "texts": ["通过"]}
+2026-11-24 22:25:31,400 INFO AI: ASGA0098 Indicating negative impact with "haide": test {"type": "any_word", "words": ["害", "害得"]}
+2026-11-24 22:25:31,414 INFO AI: ASGA0S4T A softer "but" with "buguo": test {"type": "any_word", "words": ["不过"]}
+2026-11-24 22:25:31,439 INFO AI: ASGA632B Expressing "lies in" with "zaiyu": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["在于"]}, {"type": "any_text", "texts": ["在于"]}]}
+2026-11-24 22:25:31,457 INFO AI: ASGATDLX Expressing "in addition" with "zaishuo": test {"type": "any_word", "words": ["再说", "了", "吧", "别", "没"]}
+2026-11-24 22:25:31,470 INFO AI: ASGBC7A0 Expressing "one by one" with "yi": test {"type": "all_in_order", "parts": ["一", "一"]}
+2026-11-24 22:25:31,476 INFO AI: ASGBPXOB Direction complement "-qilai": test {"type": "any_text", "texts": ["起来", "开始"]}
+2026-11-24 22:25:31,518 INFO AI: ASGBUXN7 Expressing "even if…" with "jishi": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["即使", "即便", "即或", "就算", "哪怕", "纵使", "纵然", "便是", "就是"]}, {"type": "all_in_order", "parts": ["虽然", "也"]}, {"type": "all_in_order", "parts": ["尽管", "也"]}]}
+2026-11-24 22:25:31,591 INFO AI: ASGBZ578 Using "lai" to connect two verb phrases: test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["用", "来"]}, {"type": "all_in_order", "parts": ["通过", "来"]}, {"type": "all_in_order", "parts": ["靠", "来"]}, {"type": "all_in_order", "parts": ["借助", "来"]}, {"type": "all_in_order", "parts": ["利用", "来"]}, {"type": "all_in_order", "parts": ["拿", "来"]}, {"type": "all_in_order", "parts": ["以", "来"]}, {"type": "all_in_order", "parts": ["从", "来"]}, {"type": "all_in_order", "parts": ["按照", "来"]}, {"type": "all_in_order", "parts": ["凭", "来"]}]}
+2026-11-24 22:25:31,599 INFO AI: ASGCPDSR Indicating the whole with "quan": test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["全"]}, {"type": "any_text", "texts": ["都"]}]}
+2026-11-24 22:25:31,604 INFO AI: ASGCWHNF Expressing various aspects with "yi fangmian": test {"type": "any_text", "texts": ["方面"]}
+2026-11-24 22:25:31,608 INFO AI: ASGD1LNT Expressing "within (it/them)" with "qizhong": test {"type": "any_text", "texts": ["其中"]}
+2026-11-24 22:25:31,625 INFO AI: ASGD3C4S Emphasizing negation with "you": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["又"]}, {"type": "any_word", "words": ["干吗", "干嘛", "干什么"]}]}
+2026-11-24 22:25:31,649 INFO AI: ASGD3FE5 Expressing "the other" with "lingwai": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["另"]}, {"type": "after_number", "words": ["天"]}]}
+2026-11-24 22:25:31,670 INFO AI: ASGD4BA3 Expressing concern with "kongpa": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["恐怕"]}, {"type": "all_in_order", "parts": ["被", "骗"]}]}
+2026-11-24 22:25:31,692 INFO AI: ASGD60A6 Phrases using "laishuo": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["来说"]}, {"type": "any_word", "words": ["来说"]}, {"type": "all_in_order", "parts": ["来", "说"]}]}
+2026-11-24 22:25:31,699 INFO AI: ASGDF1F7 Expressing "quite" with "ting": test {"type": "any_word", "words": ["挺"]}
+2026-11-24 22:25:31,715 INFO AI: ASGDIDAC Ending a non-exhaustive list with "shenme de": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["什么的", "啥的"]}, {"type": "any_text", "texts": ["什么的", "啥的"]}]}
+2026-11-24 22:25:31,726 INFO AI: ASGDK0BR Expressing "in the end" with "jiujing": test {"type": "any_word", "words": ["究竟"]}
+2026-11-24 22:25:31,732 INFO AI: ASGECD0E Expressing "don't need to" with "buyong": test {"type": "any_text", "texts": ["不用"]}
+2026-11-24 22:25:31,742 INFO AI: ASGEG2QB The "however" adverb "que": test {"type": "any_word", "words": ["却"]}
+2026-11-24 22:25:31,763 INFO filters (attempt 1): 240/284 handled and saved
+2026-11-24 22:25:42,940 INFO write_filters: 10/40 AI calls in this chunk
+2026-11-24 22:25:42,951 INFO write_filters: 20/40 AI calls in this chunk
+2026-11-24 22:25:43,277 INFO write_filters: 30/40 AI calls in this chunk
+2026-11-24 22:25:45,452 INFO write_filters: 40/40 AI calls in this chunk
+2026-11-24 22:25:45,479 INFO AI: ASGELOTT Reviewing options with "ba": test {"type": "any_word", "words": ["吧"]}
+2026-11-24 22:25:45,486 INFO AI: ASGF273F Advanced uses of "lian": test {"type": "any_word", "words": ["连"]}
+2026-11-24 22:25:45,493 INFO AI: ASGFBWZL Expressing location with "zai... shang / xia / li": test {"type": "any_word", "words": ["在"]}
+2026-11-24 22:25:45,502 INFO AI: ASGG4BX9 Expressing "since" with "jiran": test {"type": "any_word", "words": ["既然"]}
+2026-11-24 22:25:45,507 INFO AI: ASGGJA6A Expressing "to be worth" doing with "zhide": test {"type": "any_text", "texts": ["值得"]}
+2026-11-24 22:25:45,512 INFO AI: ASGGNXVR Emphasizing the doer of an action with "you": test {"type": "any_word", "words": ["由"]}
+2026-11-24 22:25:45,550 INFO AI: ASGH13JY Idiomatic phrases with "zai": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["在", "上"]}, {"type": "all_in_order", "parts": ["在", "下"]}, {"type": "all_in_order", "parts": ["在", "方面"]}, {"type": "all_in_order", "parts": ["在", "中"]}]}
+2026-11-24 22:25:45,566 INFO AI: ASGHQRI1 Expressing "in addition" with "haiyou": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["还有"]}, {"type": "any_text", "texts": ["要", "不能", "谁", "回来", "以后"]}]}
+2026-11-24 22:25:45,580 INFO AI: ASGHVFRA Expressing "along with…" with "suizhe": test {"type": "any_word", "words": ["随着"]}
+2026-11-24 22:25:45,598 INFO AI: ASGI9WXT Advanced yes-no questions with "ma": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["吗", "嘛"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:25:45,604 INFO AI: ASGIVGZO Expressing "to make certain" with "qianwan": test {"type": "any_text", "texts": ["千万"]}
+2026-11-24 22:25:45,624 INFO AI: ASGJ1VZQ Many types of "not only... but also...": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["不仅", "不但", "不只", "不光", "不单", "不止", "非但"]}, {"type": "all_in_order", "parts": ["不", "只"]}]}
+2026-11-24 22:25:45,630 INFO AI: ASGJPQ0Q Assessing situations with "kanlai": test {"type": "any_text", "texts": ["看来"]}
+2026-11-24 22:25:45,636 INFO AI: ASGKWV6F Expressing "even" with "shenzhi": test {"type": "any_text", "texts": ["甚至"]}
+2026-11-24 22:25:45,651 INFO AI: ASGL90MR Expressing "due to…" with "youyu": test {"type": "any_word", "words": ["由于", "由於"]}
+2026-11-24 22:25:45,663 INFO AI: ASGLEVUV Negative adjectives with "-si le": test {"type": "any_word", "words": ["死", "死了"]}
+2026-11-24 22:25:45,671 INFO AI: ASGLKGZP Doing something more with "duo": test {"type": "any_word", "words": ["多"]}
+2026-11-24 22:25:45,678 INFO AI: ASGMCP9V Rhetorical questions with "nandao": test {"type": "any_word", "words": ["难道"]}
+2026-11-24 22:25:45,696 INFO AI: ASGMD0YY Expressing "unless" with "chufei": test {"type": "any_word", "words": ["除非", "要不然", "否则", "不然", "要不", "若不然", "不然的话", "否则的话", "要不然的话"]}
+2026-11-24 22:25:45,718 INFO AI: ASGMT1M1 Expressing "one of" with "zhiyi": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["之一"]}, {"type": "any_word", "words": ["之一"]}, {"type": "all_in_order", "parts": ["之", "一"]}]}
+2026-11-24 22:25:45,750 INFO AI: ASGMX0ZS Using "er" to explain contrasting ideas: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["而", "而是", "而不是", "不是"]}, {"type": "all_in_order", "parts": ["不", "是"]}]}
+2026-11-24 22:25:45,773 INFO AI: ASGN4S8O Expressing "if… then…" with "yaoshi": test {"type": "any_word", "words": ["要是", "要不是", "要", "要不", "要我说"]}
+2026-11-24 22:25:45,814 INFO AI: ASGNP0WV Expressing "even" with "lian" and "dou": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["连", "都"]}, {"type": "all_in_order", "parts": ["连", "也"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:25:45,820 INFO AI: ASGOWBSL Expressing "all" with "suoyou": test {"type": "any_text", "texts": ["所有"]}
+2026-11-24 22:25:45,834 INFO AI: ASGPW8PP Expressing "small quantity" with "jiu": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["就"]}, {"type": "all_of", "tests": [{"type": "any_word", "words": ["都"]}, {"type": "ends_with", "marks": ["？", "?"]}]}]}
+2026-11-24 22:25:45,844 INFO AI: ASGPXLP9 Expressing "must" with "dei": test {"type": "any_word", "words": ["得"]}
+2026-11-24 22:25:45,855 INFO AI: ASGQJJYO Expressing "just" with "gang": test {"type": "any_word", "words": ["刚", "刚刚"]}
+2026-11-24 22:25:45,870 INFO AI: ASGRBC43 Expressing "mistakenly think that" with "yiwei": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["以为", "以為"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:25:45,879 INFO AI: ASGRURCZ Expressing "not at all" with "yidianr ye bu": test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["一点", "丁点", "点儿"]}, {"type": "any_word", "words": ["也", "都"]}]}
+2026-11-24 22:25:45,896 INFO AI: ASGSCN01 Advanced uses of direction complement "-qilai": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["起来"]}, {"type": "all_in_order", "parts": ["起", "来"]}]}
+2026-11-24 22:25:45,902 INFO AI: ASGSPAKW Emphatic adverb "ke": test {"type": "any_word", "words": ["可"]}
+2026-11-24 22:25:45,923 INFO AI: ASGTFUD0 Events in quick succession with "yi... jiu...": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["一", "就"]}, {"type": "all_in_order", "parts": ["一", "便"]}]}
+2026-11-24 22:25:45,928 INFO AI: ASGTKXFR Expressing "all along" with "yuanlai": test {"type": "any_text", "texts": ["原来"]}
+2026-11-24 22:25:45,936 INFO AI: ASGTVEHJ Expressing "in the end" with "daodi": test {"type": "any_word", "words": ["到底"]}
+2026-11-24 22:25:45,947 INFO AI: ASGUD25J Coincidence with "zhenghao": test {"type": "any_word", "words": ["正好"]}
+2026-11-24 22:25:45,966 INFO AI: ASGUD81S Two words for "but": test {"type": "any_word", "words": ["可是", "但是", "但", "不过", "然而", "却"]}
+2026-11-24 22:25:45,971 INFO AI: ASGUEFAL Expressing "therefore" with "yinci": test {"type": "any_text", "texts": ["因此"]}
+2026-11-24 22:25:45,977 INFO AI: ASGUQUPG Emphasizing a negation with "bing": test {"type": "any_word", "words": ["并"]}
+2026-11-24 22:25:45,996 INFO filters (attempt 1): 280/284 handled and saved
+2026-11-24 22:25:49,064 INFO AI: ASGW863F Expressing "although" with "jinguan": test {"type": "any_word", "words": ["尽管"]}
+2026-11-24 22:25:49,070 INFO AI: ASGWAR65 Expressing "had better" with "haishi": test {"type": "any_word", "words": ["还是"]}
+2026-11-24 22:25:49,078 INFO AI: ASGWSSQL Using "yi... wei...": test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["以"]}, {"type": "any_text", "texts": ["为", "為"]}]}
+2026-11-24 22:25:49,082 INFO AI: ASGZRPCK Expressing "both… and…" with "ji...you": test {"type": "any_text", "texts": ["既"]}
+2026-11-24 22:25:49,095 INFO filters (attempt 1): 284/284 handled and saved
+2026-11-24 22:26:01,128 INFO write_filters: 10/12 AI calls in this chunk
+2026-11-24 22:26:01,173 INFO AI: ASGAGDCQ Expressing completion with "le": test {"type": "any_word", "words": ["了", "女儿", "爸爸", "妈妈", "儿子", "哥哥", "姐姐", "弟弟", "妹妹", "老板", "公司"]}
+2026-11-24 22:26:01,285 INFO AI: ASGCI0KG Expressing close possession without "de": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["点", "半"]}, {"type": "any_word", "words": ["点半"]}, {"type": "all_of", "tests": [{"type": "any_word", "words": ["我", "你", "他", "她", "它", "我们", "你们", "他们", "她们", "它们", "咱们", "咱", "我家", "你家", "他家", "她家"]}, {"type": "any_word", "words": ["家", "哥哥", "姐姐", "弟弟", "妹妹", "爸爸", "妈妈", "爸", "妈", "父母", "父亲", "母亲", "爷爷", "奶奶", "外公", "外婆", "姥姥", "姥爷", "儿子", "女儿", "孩子", "丈夫", "妻子", "老公", "老婆", "先生", "太太", "爱人", "女朋友", "男朋友", "朋友", "同学", "同事", "老师", "老板", "学校", "公司", "班", "国家", "房间", "宿舍", "叔叔", "阿姨", "舅舅", "姑姑", "哥", "姐", "弟", "妹", "家人", "孙子", "孙女", "医生", "经理", "学生", "狗", "猫", "手", "眼睛", "头", "名字"]}]}]}
+2026-11-24 22:26:01,328 INFO AI: ASGJQPSC Placement of question words: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["什么", "哪里", "哪儿", "哪", "哪个", "谁", "什么时候", "为什么", "怎么", "怎么样", "怎样", "这个", "那个", "小李", "是"]}, {"type": "all_in_order", "parts": ["这", "个"]}, {"type": "all_in_order", "parts": ["哪", "个"]}]}
+2026-11-24 22:26:01,348 INFO AI: ASGMJHZO Questions with "ne": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["呢", "的", "也", "吗"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:26:01,368 INFO AI: ASGT97VF Expressing "would like to" with "xiang": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["想", "不会"]}, {"type": "all_in_order", "parts": ["不", "会"]}]}
+2026-11-24 22:26:01,388 INFO AI: ASG8VJM8 The filler word "neige": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["那个", "那個", "这个", "這個", "那么", "就是", "嗯", "呃", "额"]}, {"type": "any_word", "words": ["那个", "那", "这个", "那個", "這個"]}]}
+2026-11-24 22:26:01,406 WARNING ASGD4EC8 Simple rhetorical questions: kept a test that lets through 97% of sentences
+2026-11-24 22:26:01,420 INFO AI: ASGJIP2E Conceding with "ba": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["吧"]}, {"type": "any_word", "words": ["可以"]}]}
+2026-11-24 22:26:01,437 INFO AI: ASGM055L Expressing "already" with just "le": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["了"]}, {"type": "ends_with", "marks": ["？", "?"]}, {"type": "any_word", "words": ["应该"]}]}
+2026-11-24 22:26:01,459 INFO AI: ASGPRGAX Actions in a row: test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["回", "去", "来", "坐", "打", "买", "上", "骑", "用", "带", "拿", "到", "找", "刷", "做", "开"]}, {"type": "any_text", "texts": ["吃", "喝", "看", "买", "告诉", "做", "洗", "开", "过", "去", "来", "玩", "学", "写", "听", "睡", "见", "找", "唱", "读", "说", "打"]}]}
+2026-11-24 22:26:01,473 INFO AI: ASGF763H Non-exhaustive lists with "dengdeng": test {"type": "any_word", "words": ["等", "等等"]}
+2026-11-24 22:26:01,535 INFO AI: ASGT9Y8P Conceding a point with "shi": test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AXA", "middle": ["是"]}, {"type": "repeat", "shape": "ABXAB", "middle": ["是"]}]}
+2026-11-24 22:26:01,554 INFO filters (attempt 2): 12/12 handled and saved
+2026-11-24 22:26:06,877 INFO write_filters: 10/13 AI calls in this chunk
+2026-11-24 22:26:06,898 INFO AI: ASGRJ1BI Comparing "bu" and "mei": compares ASGIPYFV, ASGAUCXK, ASGPNV3Q: A sentence counts when it negates with 不 (a habitual, future, or present action, a preference, or an adjective, e.g. 我不吃肉, 我们不饿) or with 没(有) (a past action not done, or 没有 meaning 'not have' or 'there isn't'). Other senses, such as 每 'every', 不用, or 没有 in comparisons, do not count.
+2026-11-24 22:26:06,901 INFO AI: ASGD88UO Comparing "yao" and "xiang": compares ASGXVEAR, ASGT97VF: A sentence counts when it uses 要 or 想 (or 想要) as a main verb or auxiliary meaning 'want' or 'would like', as in 要/想要 + noun, 要/想/想要 + verb, or 要 + noun for ordering or asking for things. It also counts when 想 means 'to miss' someone or something. Uses of 要 for 'will/be going to', 'must', or 'about to', and 想 meaning 'think', do not count.
+2026-11-24 22:26:06,903 INFO AI: ASGZL717 Comparing "hui," "neng," "keyi": compares ASGRHM0E, ASGW9737, ASG9PQ40, ASG6SPYK: A sentence counts when it uses 会 for a learned skill or for a prediction ("will"), 能 for ability or possibility, or 可以 (or 能) to ask for or give permission, including 不能/不可以 refusals and 可不可以/能不能 questions. Other senses of these words (e.g. 会 meaning a meeting, 能 as a noun) do not count.
+2026-11-24 22:26:06,904 INFO AI: ASGJFFWG Comparing "gang" and "gangcai": compares ASGQJJYO, ASGQ1KOY: A sentence counts when it uses 刚 (also 刚刚) to mean 'just' before a verb or adjective, i.e. an action or state that happened or began a moment ago, or 刚才 meaning 'just now / a moment ago' as a time word, either before the verb or as a modifier ('刚才的事'). Other senses such as 刚 meaning 'exactly/only barely' in other phrases do not count.
+2026-11-24 22:26:06,906 INFO AI: ASGLOS9C Comparing "cai" and "jiu": compares ASG3WTCJ, ASG9E9A6, ASGYW5RS, ASGKITRZ, ASGPW8PP: A sentence counts when it uses 才 to mean late, only after a long time or effort, only now, or only a small amount (才 + number or measure word + noun), or uses 就 to mean early, already, or only a small amount (就 + number or measure word + noun). Other senses of 就 (such as 'then' in if/then sentences, or 'exactly') and of 才 do not count.
+2026-11-24 22:26:06,908 INFO AI: ASGTBHBG Comparing "zai" and "you": compares ASGIZQJ2, ASGN1JR5, ASGLJM55: A sentence counts when it uses 再 for a repeated or additional action that has not happened yet (a future or desired repeat, a request, or 'do A first, then B' with 先…再), or 又 for an action or situation that has already happened again or is scheduled to recur. It does not count if 再 or 又 is used in another sense, such as 又…又… ('both… and…') or 再 in 再见 or 再…也.
+2026-11-24 22:26:06,909 INFO AI: ASGV55Y4 Comparing "youdian" and "yidian": compares ASGPM3MY, ASGRURCZ: A sentence counts if it uses 有点 before an adjective or verb to mean 'somewhat/a bit' (often an undesirable feeling, e.g. 有点累, 有点不舒服). It also counts if it uses 一点/点 to mean 'a little' after an adjective or verb, in comparisons or requests (慢一点, 便宜点, 重一点), as a small amount before a noun (有一点番茄酱, 有点饭), or in 一点也不/没 'not at all'. Other uses of 点 (o'clock, dot, to order) do not count.
+2026-11-24 22:26:06,911 INFO AI: ASG1HNBU Comparing "guanyu" and "duiyu": compares ASG49889: A sentence counts when it uses 关于 or 对于 as a preposition meaning 'about / regarding / with regard to' to introduce a topic, either as a sentence-initial topic phrase or as a modifier before a noun (关于…的 + noun). It does not count when 对 is used as a plain verb or as 'toward' (e.g. 对我很好), or when 关于 or 对于 are not introducing a topic.
+2026-11-24 22:26:06,912 INFO AI: ASG56QKW Comparing "benlai" and "yuanlai": compares ASG6F157, ASGTKXFR: A sentence counts when it uses 本来 for 'originally / by nature / all along' (本来就…, 本来是…的，但是…, 本来 + 不/可以…) or 原来 for 'it turns out' (realizing the truth or reason, often after 怪不得) or for 'original/former' (原来的 + Noun). Other senses of these words do not count.
+2026-11-24 22:26:06,914 INFO AI: ASG59C66 Comparing "li" and "cong": compares ASGI96BQ, ASGGGIW8: A sentence counts if it uses 离 to mean distance or time remaining between two places, times or events (e.g. 离公司很远, 离毕业还有几个月). It also counts if it uses 从 as a starting point: a time or event (从…开始/起, 从那以后), a place or person as the source (从包里拿, 从他身上学到), or a basis for inference (从这件事可以看出). It does not count if 离 or 从 is used in any other sense.
+2026-11-24 22:26:06,916 INFO AI: ASGDPS0J Comparing_"kending"_"queding"_and_“yiding": compares : A sentence counts when it uses 肯定, 确定 or 一定 in the senses this page covers. 肯定 can be a verb 'to affirm/recognize', an adjective 'affirmative/positive' (肯定的回答), or an adverb 'surely' (他肯定还没起床), and also appears in 敢肯定 'dare say for sure'. 确定 means 'to confirm/determine' or 'to be sure' (你确定吗), and as an adjective 'definite' (确定的回答). 一定 means 'must/definitely' (一定要小心) or 'certain'. Other uses of these words do not count.
+2026-11-24 22:26:06,918 INFO AI: ASGFNS52 Comparing "fan'er" and “xiangfan": compares : A sentence counts when it uses 反而 to mark a result that is the opposite of what was expected (often after 不但/没有...), or 相反 in the sense of 'on the contrary/opposite': as a linking adverb (A，相反，B), as 相反的 + noun, as a predicate (Subj. + 相反), or in 'A 和/跟 B 是相反的'. Other uses of 反 or 反而 in unrelated senses do not count.
+2026-11-24 22:26:06,920 INFO AI: ASGLNKZR Comparing "yihou" and "de shihou": compares ASGRLQGY, ASGWN185: A sentence counts if it uses 以后 after a verb phrase or clause to mean 'after (the event happens)', or 的时候 after a verb phrase or clause to mean 'when/while (the event happens)'. 以后 meaning 'in the future' in general, and other uses of 时候, do not count.
+2026-11-24 22:26:06,952 INFO comparison rules (attempt 1): 13/13 handled and saved
+2026-11-24 22:26:09,594 INFO reports written to /workspaces/learning-mandarin-clean/data_pipelines/textbook/new_grammar_scripts_11_21/reports
+2026-11-24 22:26:09,670 INFO -- stats
+2026-11-24 22:26:09,671 INFO   comparison rules to decide: 13
+2026-11-24 22:26:09,671 INFO   filters retried: 12
+2026-11-24 22:26:09,671 INFO   filters: comparison: 13
+2026-11-24 22:26:09,671 INFO   filters: test: 283
+2026-11-24 22:26:09,671 INFO   filters: too loose (kept): 1
+2026-11-24 22:26:09,671 INFO   input tokens: 549769
+2026-11-24 22:26:09,671 INFO   input tokens read from the prompt cache: 0
+2026-11-24 22:26:09,671 INFO   input tokens written to the prompt cache: 0
+2026-11-24 22:26:09,671 INFO   output tokens: 69872
+2026-11-24 22:26:09,671 INFO   rules to decide: 284
+2026-11-24 22:26:09,671 INFO   shortcuts: candidate: 5
+2026-11-24 22:26:09,671 INFO   write_filters: AI calls made: 309
+2026-11-24 22:26:09,671 INFO -- review these (296)
+2026-11-24 22:26:09,671 INFO   ASG04ZCI Expressing existence with "you": test {"type": "any_word", "words": ["有", "没有", "在", "不在", "还有", "没"]}
+2026-11-24 22:26:09,671 INFO   ASG17BLH Simple "noun + adjective" sentences: test {"type": "any_word", "words": ["很", "太", "非常", "真", "特别", "比较", "挺", "十分", "更", "最", "好", "有点", "有点儿", "多么", "这么", "那么", "极了"]}
+2026-11-24 22:26:09,671 INFO   ASG25C48 Polite requests with "qing": test {"type": "any_word", "words": ["请", "请问", "有", "没有", "可以", "可不可以", "能", "能不能", "麻烦", "劳驾", "拜托"]}
+2026-11-24 22:26:09,671 INFO   ASG5RWKO Time words and word order: test {"type": "any_word", "words": ["今天", "明天", "昨天", "前天", "后天", "每天", "早上", "上午", "中午", "下午", "晚上", "今晚", "昨晚", "明早", "今早", "早晨", "夜里", "今年", "明年", "去年", "前年", "后年", "每年", "星期", "周", "礼拜", "月", "周末", "下周", "上周", "本周", "现在", "以后", "今后", "刚才", "马上", "小时", "点", "春天", "夏天", "秋天", "冬天", "最近", "平时", "有时候", "一会儿", "年", "日", "号", "天", "星期天", "星期日", "周日", "下个星期", "下个月", "上个月", "上个星期", "这个月", "这个星期", "今晚", "昨夜", "明晚", "从前", "以前", "当时", "那时候", "小时候", "现在", "早", "晚", "常常", "经常", "刚刚", "半夜", "晚饭", "分钟", "秒"]}
+2026-11-24 22:26:09,671 INFO   ASG846EA Expressing actions in progress with "zai": test {"type": "any_word", "words": ["在", "正在", "正"]}
+2026-11-24 22:26:09,671 INFO   ASG8HVFN Expressing "excessively" with "tai": test {"type": "any_word", "words": ["太", "是"]}
+2026-11-24 22:26:09,672 INFO   ASG9LLJU Asking about degree with "duo": test {"type": "any_text", "texts": ["多"]}
+2026-11-24 22:26:09,672 INFO   ASG9PQ40 Expressing ability or possibility with "neng": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["能"]}, {"type": "any_word", "words": ["去"]}]}
+2026-11-24 22:26:09,672 INFO   ASG9YK09 The "all" adverb "dou": test {"type": "any_word", "words": ["都"]}
+2026-11-24 22:26:09,672 INFO   ASGAUCXK Negation of past actions with "meiyou": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["没"]}, {"type": "any_word", "words": ["在"]}]}
+2026-11-24 22:26:09,672 INFO   ASGC701A Asking how something is with "zenmeyang": test {"type": "any_word", "words": ["怎么样", "多少", "怎样", "如何", "怎么样呢"]}
+2026-11-24 22:26:09,672 INFO   ASGDHC1H Softening speech with "ba": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["吧", "呢"]}, {"type": "any_text", "texts": ["吧", "呢"]}]}
+2026-11-24 22:26:09,672 INFO   ASGDTO07 Structure of times (advanced): test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["点"]}, {"type": "any_text", "texts": ["分", "刻", "差", "零"]}]}
+2026-11-24 22:26:09,672 INFO   ASGE5Q4J Expressing "now" with "le": test {"type": "any_word", "words": ["了"]}
+2026-11-24 22:26:09,672 INFO   ASGE662E The "shi... de" construction for emphasizing details: test {"type": "any_word", "words": ["的", "是", "是不是", "吗", "了"]}
+2026-11-24 22:26:09,672 INFO   ASGFR96B Expressing "not anymore" with "le": test {"type": "any_word", "words": ["了"]}
+2026-11-24 22:26:09,672 INFO   ASGFYNCL Using the verb "qu": test {"type": "any_word", "words": ["去", "叫"]}
+2026-11-24 22:26:09,672 INFO   ASGG25MD The "also" adverb "ye": test {"type": "any_word", "words": ["也"]}
+2026-11-24 22:26:09,672 INFO   ASGH2MNO How to do something with "zenme": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["怎么"]}, {"type": "all_in_order", "parts": ["不", "想"]}, {"type": "any_text", "texts": ["不想"]}]}
+2026-11-24 22:26:09,672 INFO   ASGI0T9S Measure word "ge": test {"type": "any_word", "words": ["个", "個"]}
+2026-11-24 22:26:09,672 INFO   ASGIPYFV Standard negation with "bu": test {"type": "any_text", "texts": ["不", "没"]}
+2026-11-24 22:26:09,672 INFO   ASGJ2OJC Before a specific time with "yiqian": test {"type": "any_word", "words": ["以前", "之前", "以先", "前"]}
+2026-11-24 22:26:09,672 INFO   ASGL6JOE Counting money: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["多少钱", "一些", "块", "毛", "钱", "元", "角", "分", "块钱"]}, {"type": "all_in_order", "parts": ["多少", "钱"]}, {"type": "any_text", "texts": ["块", "毛", "钱", "一些"]}]}
+2026-11-24 22:26:09,672 INFO   ASGL9KQM Measure words in quantity questions: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["几", "多少"]}, {"type": "after_number", "words": ["块", "毛", "角"]}]}
+2026-11-24 22:26:09,672 INFO   ASGLRWT8 Expressing existence in a place with "zai": test {"type": "any_word", "words": ["在", "来", "去"]}
+2026-11-24 22:26:09,672 INFO   ASGMPZ6D Suggestions with "ba": test {"type": "any_word", "words": ["吧"]}
+2026-11-24 22:26:09,672 INFO   ASGN6BBU Structure of times (basic): test {"type": "any_text", "texts": ["点"]}
+2026-11-24 22:26:09,672 INFO   ASGOOCVO Expressing possession with "you": test {"type": "any_word", "words": ["有", "没有", "没"]}
+2026-11-24 22:26:09,672 INFO   ASGP0KFF Expressing "and" with "he": test {"type": "any_word", "words": ["和"]}
+2026-11-24 22:26:09,673 INFO   ASGPNV3Q Negation of "you" with "mei": test {"type": "any_word", "words": ["没有", "没"]}
+2026-11-24 22:26:09,673 INFO   ASGQ2AZA Yes-no questions with "ma": test {"type": "any_word", "words": ["吗", "嗎"]}
+2026-11-24 22:26:09,673 INFO   ASGQUKJF Age with "sui": test {"type": "any_text", "texts": ["岁"]}
+2026-11-24 22:26:09,673 INFO   ASGRBKSL Directional verbs "lai" and "qu": test {"type": "any_text", "texts": ["来", "去", "吧"]}
+2026-11-24 22:26:09,673 INFO   ASGRHM0E Expressing a learned skill with "hui": test {"type": "any_word", "words": ["会", "不会", "能", "不能"]}
+2026-11-24 22:26:09,673 INFO   ASGRLQGY After a specific time with "yihou": test {"type": "any_word", "words": ["以后", "以後"]}
+2026-11-24 22:26:09,673 INFO   ASGT3KF6 Structure of dates: test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["月"]}, {"type": "after_number", "words": ["号", "日", "年"]}]}
+2026-11-24 22:26:09,673 INFO   ASGUGWVZ Using the verb "jiao": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["叫", "請", "请", "麻烦", "能", "可以", "帮", "劳驾", "请问", "叫做", "叫作"]}, {"type": "repeat", "shape": "AXA", "middle": ["不"]}]}
+2026-11-24 22:26:09,673 INFO   ASGUHQD2 Expressing possession with "de": test {"type": "any_word", "words": ["的", "了"]}
+2026-11-24 22:26:09,673 INFO   ASGUN7RX Connecting nouns with "shi": test {"type": "any_text", "texts": ["是", "没"]}
+2026-11-24 22:26:09,673 INFO   ASGUNMHU Expressing "not very" with "bu tai": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["不太"]}, {"type": "all_in_order", "parts": ["不", "太"]}]}
+2026-11-24 22:26:09,673 INFO   ASGW9737 Expressing "will" with "hui": test {"type": "any_word", "words": ["会", "不会"]}
+2026-11-24 22:26:09,673 INFO   ASGWVZ0T Expressing "some" with "yixie": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["一些", "有些", "些", "很", "非常", "一点", "一点儿"]}, {"type": "repeat", "shape": "AXA", "middle": ["不"]}]}
+2026-11-24 22:26:09,673 INFO   ASGX0Z0N Indicating location with "zai" before verbs: test {"type": "any_word", "words": ["在", "怎么"]}
+2026-11-24 22:26:09,673 INFO   ASGYKDNF Questions with "le ma": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["了吗", "怎么"]}, {"type": "all_in_order", "parts": ["了", "吗"]}]}
+2026-11-24 22:26:09,673 INFO   ASG004ZK Indicating a number in excess: test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["多"]}, {"type": "after_number"}]}
+2026-11-24 22:26:09,673 INFO   ASG0UFR4 The "shi... de" construction for indicating purpose: test {"type": "all_in_order", "parts": ["是", "的"]}
+2026-11-24 22:26:09,673 INFO   ASG3544U Superlative "zui": test {"type": "any_text", "texts": ["最"]}
+2026-11-24 22:26:09,673 INFO   ASG3ORNN Verbs preceded by "gei": test {"type": "any_word", "words": ["给"]}
+2026-11-24 22:26:09,673 INFO   ASG4D8XB Tag questions with "bu": test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AXA", "middle": ["不"]}, {"type": "repeat", "shape": "AXAB", "middle": ["不"]}, {"type": "repeat", "shape": "ABXAB", "middle": ["不"]}]}
+2026-11-24 22:26:09,673 INFO   ASG4NIPB Expressing "even more" with "geng": test {"type": "any_word", "words": ["更", "更加"]}
+2026-11-24 22:26:09,673 INFO   ASG5AODR Measure words for verbs: test {"type": "any_of", "tests": [{"type": "after_number", "words": ["遍", "次", "下", "回", "趟", "顿", "场", "眼", "口", "声", "拳", "脚"]}, {"type": "any_word", "words": ["遍", "次", "下", "回", "趟", "听见"]}]}
+2026-11-24 22:26:09,674 INFO   ASG6120A Reduplication of measure words: test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AA"}, {"type": "any_word", "words": ["个个", "天天", "家家", "件件", "本本", "次次", "只只", "人人", "年年", "条条", "张张", "位位", "句句", "双双", "杯杯", "课课", "辆辆", "瓶瓶", "口口", "块块", "门门", "场场", "回回", "遍遍", "层层", "间间", "节节", "头头", "盒盒", "碗碗"]}]}
+2026-11-24 22:26:09,674 INFO   ASG6KUS5 Expressing "much more" in comparisons: test {"type": "any_word", "words": ["多了", "得多", "很多"]}
+2026-11-24 22:26:09,674 INFO   ASG6SPYK Expressing permission with "keyi": test {"type": "any_text", "texts": ["可以"]}
+2026-11-24 22:26:09,674 INFO   ASG79STE Degree complement: test {"type": "any_text", "texts": ["得", "极了", "死了", "坏了"]}
+2026-11-24 22:26:09,674 INFO   ASG8ICO9 Using "dui" with verbs: test {"type": "any_word", "words": ["对"]}
+2026-11-24 22:26:09,674 INFO   ASG8R2V8 Potential complement "-bu dong" for not understanding: test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["不", "懂"]}, {"type": "any_text", "texts": ["不懂"]}]}
+2026-11-24 22:26:09,674 INFO   ASG8SI2K Basic comparisons with "bi": test {"type": "any_word", "words": ["比", "一样", "更"]}
+2026-11-24 22:26:09,674 INFO   ASG8YTSF The "shi... de" patterns: an overview: test {"type": "any_word", "words": ["是", "的"]}
+2026-11-24 22:26:09,674 INFO   ASG90DXK Special cases of "zai" following verbs: test {"type": "any_text", "texts": ["在"]}
+2026-11-24 22:26:09,674 INFO   ASG95AL1 Auxiliary verb "yao" and its multiple meanings: test {"type": "any_word", "words": ["要"]}
+2026-11-24 22:26:09,674 INFO   ASG9B210 Expressing "about to" with "jiuyao": test {"type": "any_word", "words": ["就", "就要"]}
+2026-11-24 22:26:09,674 INFO   ASG9W0UX Negative commands with "bie": test {"type": "any_text", "texts": ["别"]}
+2026-11-24 22:26:09,674 INFO   ASGAD070 Expressing "toward" with "wang": test {"type": "any_text", "texts": ["往"]}
+2026-11-24 22:26:09,674 INFO   ASGAQV6C Expressing "everything" with "shenme dou": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["什么", "都"]}, {"type": "all_in_order", "parts": ["什么", "也"]}]}
+2026-11-24 22:26:09,674 INFO   ASGAY164 Moderating positive adjectives with "hai": test {"type": "any_text", "texts": ["还"]}
+2026-11-24 22:26:09,674 INFO   ASGB6L4M Expressing "every" with "mei": test {"type": "any_text", "texts": ["每"]}
+2026-11-24 22:26:09,674 INFO   ASGC885D Expressing "really" with "zhen": test {"type": "any_word", "words": ["真"]}
+2026-11-24 22:26:09,674 INFO   ASGC8CB8 Modal particle "ne": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["呢"]}, {"type": "all_in_order", "parts": ["不", "要"]}]}
+2026-11-24 22:26:09,674 INFO   ASGD7NS3 Asking why with "zenme": test {"type": "any_word", "words": ["怎么"]}
+2026-11-24 22:26:09,674 INFO   ASGEB54D Expressing "then" with "jiu": test {"type": "any_word", "words": ["就"]}
+2026-11-24 22:26:09,674 INFO   ASGGGIW8 Expressing "from… to…" with "cong… dao…": test {"type": "all_in_order", "parts": ["从", "到"]}
+2026-11-24 22:26:09,674 INFO   ASGHC9CA Using_"ji"_to_mean_"several": test {"type": "any_text", "texts": ["几"]}
+2026-11-24 22:26:09,675 INFO   ASGI2OAG Verbs that take double objects: test {"type": "any_word", "words": ["问", "叫", "告诉", "给", "送", "送给", "借", "发给", "骗", "教", "还", "借给", "寄", "寄给", "带给", "递给", "交给", "租", "赔", "找", "收", "罚", "付", "通知", "回答", "称", "喊", "说", "买给", "卖给", "拿给", "写给", "带", "传给", "介绍", "祝", "麻烦", "欠", "奖励", "输", "赢", "打", "还给", "留给", "递", "发", "推荐", "分", "报告", "托", "求", "请教", "拿", "教给", "转给", "让", "叫做"]}
+2026-11-24 22:26:09,675 INFO   ASGI96BQ Expressing distance with "li": test {"type": "any_text", "texts": ["离"]}
+2026-11-24 22:26:09,675 INFO   ASGIRILI Continuation with "hai": test {"type": "any_word", "words": ["还", "还是", "还在", "还没", "还不", "还没有"]}
+2026-11-24 22:26:09,675 INFO   ASGIVZJU Negative commands with "buyao": test {"type": "any_word", "words": ["不要", "别", "不用", "甭", "勿"]}
+2026-11-24 22:26:09,675 INFO   ASGIZQJ2 Expressing "again" in the future with "zai": test {"type": "any_word", "words": ["再"]}
+2026-11-24 22:26:09,675 INFO   ASGJBZKC Expressing "and also" with "hai": test {"type": "any_word", "words": ["还", "也"]}
+2026-11-24 22:26:09,675 INFO   ASGJQU93 Using "hao" to mean "easy": test {"type": "any_text", "texts": ["好"]}
+2026-11-24 22:26:09,675 INFO   ASGK904U Ordinal numbers with "di": test {"type": "any_text", "texts": ["第"]}
+2026-11-24 22:26:09,675 INFO   ASGKITRZ Expressing earliness with "jiu": test {"type": "any_word", "words": ["就", "早就"]}
+2026-11-24 22:26:09,675 INFO   ASGLFX54 Using "dao" to mean "to go to": test {"type": "any_word", "words": ["到"]}
+2026-11-24 22:26:09,675 INFO   ASGLHAV3 Expressing "for" with "gei": test {"type": "any_word", "words": ["给"]}
+2026-11-24 22:26:09,675 INFO   ASGLQKD2 Modifying nouns with phrase + "de": test {"type": "any_word", "words": ["的"]}
+2026-11-24 22:26:09,675 INFO   ASGMMHTQ Verbs followed by "gei": test {"type": "any_text", "texts": ["给"]}
+2026-11-24 22:26:09,675 INFO   ASGNGEU8 Expressing "about to happen" with "le": test {"type": "all_of", "tests": [{"type": "any_word", "words": ["了"]}, {"type": "any_word", "words": ["快", "快要", "要", "就要", "就快"]}]}
+2026-11-24 22:26:09,675 INFO   ASGNNMST Result complements: test {"type": "any_text", "texts": ["好", "错", "晚", "坏", "饱", "懂", "到", "倒", "走", "掉", "会", "完", "见", "开", "住", "干净", "清楚", "清", "净", "对", "成", "满", "累", "破", "醒", "死", "光", "熟", "早", "慢", "快", "多", "少", "高", "低", "大", "小", "短", "长", "远", "近", "碎", "湿", "脏", "空", "给", "上", "下", "出", "起", "过", "回", "进", "透", "烂", "紧", "准", "齐"]}
+2026-11-24 22:26:09,675 INFO   ASGNQUC1 Result complement "-wan" for finishing: test {"type": "any_text", "texts": ["完"]}
+2026-11-24 22:26:09,675 INFO   ASGNVE15 Expressing "together" with "yiqi": test {"type": "any_word", "words": ["一起"]}
+2026-11-24 22:26:09,675 INFO   ASGNXI27 Expressing "already" with "yijing": test {"type": "any_word", "words": ["已经", "已"]}
+2026-11-24 22:26:09,675 INFO   ASGOIDEO Aspect particle "zhe": test {"type": "any_text", "texts": ["着", "著"]}
+2026-11-24 22:26:09,675 INFO   ASGP69JD Using "guo" with "le": test {"type": "all_in_order", "parts": ["过", "了"]}
+2026-11-24 22:26:09,675 INFO   ASGPM3MY Expressing "a little too" with "you dian": test {"type": "any_word", "words": ["有点", "有一点", "有点儿", "有一点儿"]}
+2026-11-24 22:26:09,676 INFO   ASGPS9NY Using the verb "xing": test {"type": "any_text", "texts": ["姓"]}
+2026-11-24 22:26:09,676 INFO   ASGQGV3P Expressing experiences with "guo": test {"type": "any_text", "texts": ["过"]}
+2026-11-24 22:26:09,676 INFO   ASGSJYZ2 Tag questions with "ma": test {"type": "any_word", "words": ["吗", "嘛", "么", "不好", "好不好", "对不对", "是不是", "可不可以", "行吗", "行不行", "好吧", "对吧", "是吧", "可以吧"]}
+2026-11-24 22:26:09,676 INFO   ASGT1CIR Expressing "already" with "dou": test {"type": "all_in_order", "parts": ["都", "了"]}
+2026-11-24 22:26:09,676 INFO   ASGTDUJO Cause and effect with "yinwei" and "suoyi": test {"type": "any_word", "words": ["因为", "所以", "因此", "因為"]}
+2026-11-24 22:26:09,676 INFO   ASGVT2KN Expressing "be going to" with "yao": test {"type": "any_word", "words": ["要"]}
+2026-11-24 22:26:09,676 INFO   ASGWCESP Verbing briefly with "yixia": test {"type": "any_text", "texts": ["一下"]}
+2026-11-24 22:26:09,676 INFO   ASGWN185 Expressing "when" with "de shihou": test {"type": "any_text", "texts": ["时候", "時候"]}
+2026-11-24 22:26:09,676 INFO   ASGWNEYM Emphasizing quantity with "dou": test {"type": "any_word", "words": ["都"]}
+2026-11-24 22:26:09,676 INFO   ASGWNGEP Result complements "-dao" and "-jian": test {"type": "any_text", "texts": ["到", "见"]}
+2026-11-24 22:26:09,676 INFO   ASGXHQEF Expressing "every time" with "mei" and "dou": test {"type": "all_in_order", "parts": ["每", "都"]}
+2026-11-24 22:26:09,676 INFO   ASGXI560 Expressing "although" with "suiran" and "danshi": test {"type": "any_word", "words": ["虽然", "虽", "尽管", "虽说"]}
+2026-11-24 22:26:09,676 INFO   ASGXVEAR Wanting to do something with "yao": test {"type": "any_word", "words": ["要", "想", "想要"]}
+2026-11-24 22:26:09,676 INFO   ASGY21RK Emphasis with "jiushi": test {"type": "any_word", "words": ["就是", "就"]}
+2026-11-24 22:26:09,676 INFO   ASGYC77J Reduplication of verbs: test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AA"}, {"type": "repeat", "shape": "ABAB"}, {"type": "repeat", "shape": "AXA", "middle": ["一", "了"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:26:09,676 INFO   ASGZ8OIF Expressing "stop doing" with "bie… le": test {"type": "all_in_order", "parts": ["别", "了"]}
+2026-11-24 22:26:09,676 INFO   ASGZH7K3 Affirmative-negative question: test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AXA", "middle": ["不", "没"]}, {"type": "repeat", "shape": "AXAB", "middle": ["不", "没"]}, {"type": "repeat", "shape": "ABXAB", "middle": ["不", "没"]}]}
+2026-11-24 22:26:09,676 INFO   ASG11DA8 Expressing "through" with "jingguo": test {"type": "any_text", "texts": ["经过"]}
+2026-11-24 22:26:09,676 INFO   ASG13ALM Expressing "every" with question words: test {"type": "all_of", "tests": [{"type": "any_word", "words": ["都", "也"]}, {"type": "any_word", "words": ["谁", "哪儿", "哪里", "哪", "哪个", "哪些", "哪边", "什么", "什么时候", "多少", "怎么", "怎样", "如何", "几", "多久", "多"]}]}
+2026-11-24 22:26:09,676 INFO   ASG1PTJX Result complement "-xiaqu": test {"type": "any_text", "texts": ["下去"]}
+2026-11-24 22:26:09,676 INFO   ASG2UB2B Using "ba" sentences: test {"type": "any_word", "words": ["把"]}
+2026-11-24 22:26:09,676 INFO   ASG2ZC5S Simultaneous tasks with "yibian": test {"type": "any_word", "words": ["一边"]}
+2026-11-24 22:26:09,677 INFO   ASG35T4H Expressing "difficult" with "nan": test {"type": "any_text", "texts": ["难"]}
+2026-11-24 22:26:09,677 INFO   ASG3WTCJ Expressing lateness with "cai": test {"type": "any_word", "words": ["才"]}
+2026-11-24 22:26:09,677 INFO   ASG49889 Expressing "about" with "guanyu": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["关于"]}, {"type": "repeat", "shape": "AA"}]}
+2026-11-24 22:26:09,677 INFO   ASG4NDHB Using "youde" to mean "some": test {"type": "any_text", "texts": ["有的"]}
+2026-11-24 22:26:09,677 INFO   ASG5DG95 Expressing_comparable_degree_with_"you": test {"type": "any_word", "words": ["有"]}
+2026-11-24 22:26:09,677 INFO   ASG5MOMM Structural particle "de": test {"type": "any_word", "words": ["的", "得", "地"]}
+2026-11-24 22:26:09,677 INFO   ASG5T7XC Causative verbs: test {"type": "any_word", "words": ["让", "叫", "请", "使", "令", "教", "派", "催", "逼", "迫使", "允许", "邀请", "要求", "劝", "求", "禁止", "让给"]}
+2026-11-24 22:26:09,677 INFO   ASG64E96 Expressing "even more" with "geng" or "hai": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["比", "更"]}, {"type": "all_in_order", "parts": ["比", "还"]}, {"type": "all_in_order", "parts": ["比", "再"]}, {"type": "all_in_order", "parts": ["比", "更加"]}]}
+2026-11-24 22:26:09,677 INFO   ASG69RR8 Expressing ongoing duration with double "le": test {"type": "all_in_order", "parts": ["了", "了"]}
+2026-11-24 22:26:09,677 INFO   ASG6HYOU Expressing "or" in statements: test {"type": "any_word", "words": ["或者", "或"]}
+2026-11-24 22:26:09,677 INFO   ASG700A5 Expressing "finally" with "zhongyu": test {"type": "any_word", "words": ["终于"]}
+2026-11-24 22:26:09,677 INFO   ASG72HKP Expressing "rather" with "bijiao": test {"type": "any_word", "words": ["比较"]}
+2026-11-24 22:26:09,677 INFO   ASG7ED89 Expressing "some" with question words: test {"type": "any_word", "words": ["哪儿", "哪里", "谁", "什么", "什么时候", "哪", "几", "怎么", "怎样", "多少", "为什么", "哪个", "哪些"]}
+2026-11-24 22:26:09,677 INFO   ASG7UE4H Expressing "more and more" with "yuelaiyue": test {"type": "any_word", "words": ["越来越"]}
+2026-11-24 22:26:09,677 INFO   ASG8LWBJ Direction complement: test {"type": "any_text", "texts": ["来", "去", "上", "下", "进", "出", "回", "过", "起", "卧室"]}
+2026-11-24 22:26:09,677 INFO   ASG920B7 Expressing "compared with" using "gen": test {"type": "all_in_order", "parts": ["跟", "比"]}
+2026-11-24 22:26:09,677 INFO   ASG98C1A Expressing "as long as" with "zhiyao": test {"type": "any_word", "words": ["只要"]}
+2026-11-24 22:26:09,677 INFO   ASG9E9A6 Expressing "only after" with "cai": test {"type": "any_word", "words": ["才"]}
+2026-11-24 22:26:09,677 INFO   ASG9K0F8 Appearance with "kanqilai": test {"type": "any_text", "texts": ["看起来", "看上去", "看去来"]}
+2026-11-24 22:26:09,677 INFO   ASGA8NIB Offering choices with "haishi": test {"type": "any_word", "words": ["还是"]}
+2026-11-24 22:26:09,677 INFO   ASGAC619 Alternative existential sentences: test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["着"]}, {"type": "any_word", "words": ["是"]}]}
+2026-11-24 22:26:09,678 INFO   ASGB44F6 Expressing "the more... the more..." with "yue… yue…": test {"type": "all_in_order", "parts": ["越", "越"]}
+2026-11-24 22:26:09,678 INFO   ASGC06N0 Basic comparisons with "yiyang": test {"type": "any_word", "words": ["一样"]}
+2026-11-24 22:26:09,678 INFO   ASGC6E1C Expressing "all the way until" with "zhidao": test {"type": "any_text", "texts": ["直到"]}
+2026-11-24 22:26:09,678 INFO   ASGCPJPQ Potential complement: test {"type": "any_text", "texts": ["得", "不"]}
+2026-11-24 22:26:09,678 INFO   ASGDHE8S Reduplication of adjectives: test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AA"}, {"type": "repeat", "shape": "ABAB"}, {"type": "any_word", "words": ["一下"]}]}
+2026-11-24 22:26:09,678 INFO   ASGDUZ55 Expressing_"as_one_likes"_with_"jiu": test {"type": "all_in_order", "parts": ["想", "就"]}
+2026-11-24 22:26:09,678 INFO   ASGEAH5M Basic comparisons with "meiyou": test {"type": "any_word", "words": ["没有", "没"]}
+2026-11-24 22:26:09,678 INFO   ASGGH7RR Intensifying with "duo": test {"type": "any_word", "words": ["多"]}
+2026-11-24 22:26:09,678 INFO   ASGGIVT0 Expressing "if... then..." with "ruguo... jiu...": test {"type": "any_word", "words": ["如果", "假如", "要是", "假设", "若", "倘若", "如"]}
+2026-11-24 22:26:09,678 INFO   ASGGL59D Expressing "when" with "shi": test {"type": "any_word", "words": ["时", "时候"]}
+2026-11-24 22:26:09,678 INFO   ASGHF9F1 Using "bei" sentences: test {"type": "any_word", "words": ["被"]}
+2026-11-24 22:26:09,678 INFO   ASGHFPGG Expressing "except" and "in addition" with "chule… yiwai": test {"type": "any_word", "words": ["除了", "除"]}
+2026-11-24 22:26:09,678 INFO   ASGI2KHC Inability with "mei banfa": test {"type": "any_text", "texts": ["办法"]}
+2026-11-24 22:26:09,678 INFO   ASGID0E8 Special verbs with "hen": test {"type": "any_word", "words": ["很"]}
+2026-11-24 22:26:09,678 INFO   ASGII66E Using "always" as a complaint with "laoshi": test {"type": "any_word", "words": ["老是", "老"]}
+2026-11-24 22:26:09,678 INFO   ASGJ36VN Expressing duration with "le": test {"type": "all_of", "tests": [{"type": "any_word", "words": ["了"]}, {"type": "any_of", "tests": [{"type": "after_number"}, {"type": "any_word", "words": ["半", "很久", "好久", "多久", "一会儿", "会儿", "时间", "长时间", "多长时间", "整天", "整晚", "整整"]}]}]}
+2026-11-24 22:26:09,678 INFO   ASGJDV3Y Expressing "only if" with "zhiyou": test {"type": "any_word", "words": ["只有", "才", "才是"]}
+2026-11-24 22:26:09,678 INFO   ASGLJM55 Sequencing with "xian" and "zai": test {"type": "any_word", "words": ["先", "再说", "先把", "先是"]}
+2026-11-24 22:26:09,678 INFO   ASGMAFSX Turning adjectives into adverbs: test {"type": "any_word", "words": ["地"]}
+2026-11-24 22:26:09,678 INFO   ASGN1JR5 Expressing "again" in the past with "you": test {"type": "any_word", "words": ["又"]}
+2026-11-24 22:26:09,678 INFO   ASGN4VUU Expressing "if" with "ruguo... dehua": test {"type": "any_word", "words": ["如果", "的话", "要是", "假如", "假设", "倘若", "若", "就", "别", "有", "有空", "有事"]}
+2026-11-24 22:26:09,678 INFO   ASGN8C8R Expressing "only" with "zhi": test {"type": "any_word", "words": ["只"]}
+2026-11-24 22:26:09,679 INFO   ASGNKKP6 Adjectives with "name" and "zheme": test {"type": "any_word", "words": ["这么", "那么", "这麽", "那麽", "这样", "那样", "这么样", "那么样"]}
+2026-11-24 22:26:09,679 INFO   ASGOUD8U Approximating with sequential numbers: test {"type": "any_text", "texts": ["一两", "一二", "二三", "两三", "三四", "四五", "五六", "六七", "七八", "八九", "九十", "三五", "十几", "几十"]}
+2026-11-24 22:26:09,679 INFO   ASGP000J Expressing "all along" with "yizhi": test {"type": "any_word", "words": ["一直"]}
+2026-11-24 22:26:09,679 INFO   ASGPFUM2 Expressing "both A and B" with "you": test {"type": "all_in_order", "parts": ["又", "又"]}
+2026-11-24 22:26:09,679 INFO   ASGPVFU1 In the future in general with "yihou": test {"type": "any_word", "words": ["以后", "以後"]}
+2026-11-24 22:26:09,679 INFO   ASGQ1KOY Expressing "just now" with "gangcai": test {"type": "any_word", "words": ["刚才", "刚刚", "刚"]}
+2026-11-24 22:26:09,679 INFO   ASGQGJXT Expressing purpose with "weile": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["为了", "是为了", "是因为", "因为"]}, {"type": "any_text", "texts": ["为了", "為了"]}]}
+2026-11-24 22:26:09,679 INFO   ASGQXARS Expressing "towards" with "xiang": test {"type": "any_word", "words": ["向", "朝", "往"]}
+2026-11-24 22:26:09,679 INFO   ASGSVF28 Expressing duration of inaction: test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["没"]}, {"type": "any_word", "words": ["上次"]}]}
+2026-11-24 22:26:09,679 INFO   ASGSZ0HP Expressing "with" with "gen": test {"type": "any_word", "words": ["跟", "见面"]}
+2026-11-24 22:26:09,679 INFO   ASGT185D Change of state with "le": test {"type": "any_word", "words": ["了"]}
+2026-11-24 22:26:09,679 INFO   ASGTYJ3E Expressing "not only... but also" with "budan... erqie...": test {"type": "any_word", "words": ["不但", "不仅", "不光", "不只", "不单", "不僅", "而且"]}
+2026-11-24 22:26:09,679 INFO   ASGUQ861 Expressing "not even one": test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["一"]}, {"type": "any_word", "words": ["也", "都"]}]}
+2026-11-24 22:26:09,679 INFO   ASGV01X9 Expressing "should" with "yinggai": test {"type": "any_word", "words": ["应该", "應該", "应当", "應當", "该", "該"]}
+2026-11-24 22:26:09,679 INFO   ASGVCWLU Expressing "before" in general with "yiqian": test {"type": "any_word", "words": ["以前"]}
+2026-11-24 22:26:09,679 INFO   ASGVME5V Adjectives with "-ji le": test {"type": "any_text", "texts": ["极了"]}
+2026-11-24 22:26:09,679 INFO   ASGVUFKX Modifying nouns with adjective + "de": test {"type": "any_word", "words": ["的"]}
+2026-11-24 22:26:09,679 INFO   ASGX298Z Expressing "then…" with "name": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["那", "那么"]}, {"type": "after_number", "words": ["年"]}]}
+2026-11-24 22:26:09,679 INFO   ASGXJPJS Expressing "always" with "zongshi": test {"type": "any_word", "words": ["总是", "老是"]}
+2026-11-24 22:26:09,679 INFO   ASGY0UDC Sequencing past events with "houlai": test {"type": "any_word", "words": ["后来"]}
+2026-11-24 22:26:09,679 INFO   ASGYW5RS Using "cai" for small numbers: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["才"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:26:09,680 INFO   ASG0D90L Expressing the unexpected with "jingran": test {"type": "any_text", "texts": ["竟"]}
+2026-11-24 22:26:09,680 INFO   ASG0EQQJ Expressing not knowing how to do something using "hao": test {"type": "all_in_order", "parts": ["不知道", "好"]}
+2026-11-24 22:26:09,680 INFO   ASG0NDS6 Expressing "no matter" with "buguan": test {"type": "any_word", "words": ["不管", "不论", "无论", "不管是"]}
+2026-11-24 22:26:09,680 INFO   ASG19S1M Using "de" (modal particle): test {"type": "any_word", "words": ["的"]}
+2026-11-24 22:26:09,680 INFO   ASG1CCAP Expressing "until" with "dao": test {"type": "any_word", "words": ["到"]}
+2026-11-24 22:26:09,680 INFO   ASG1CEA8 Expressing "to come from" with "laizi": test {"type": "any_text", "texts": ["来自"]}
+2026-11-24 22:26:09,680 INFO   ASG1NAXO Approximations with "chabuduo": test {"type": "any_text", "texts": ["差不多", "差不離", "差不齐", "差不多少"]}
+2026-11-24 22:26:09,680 INFO   ASG1RE80 Expressing contrariness with "dao": test {"type": "any_word", "words": ["倒"]}
+2026-11-24 22:26:09,680 INFO   ASG2KQZI Expressing "in addition" with "lingwai": test {"type": "any_word", "words": ["另外", "不", "不要", "没", "太", "再", "经常", "提供"]}
+2026-11-24 22:26:09,680 INFO   ASG35CD7 Expressing "had better" with "zuihao": test {"type": "any_text", "texts": ["最好"]}
+2026-11-24 22:26:09,680 INFO   ASG3ROPY Expressing "it seems" with "haoxiang": test {"type": "any_text", "texts": ["好像", "好象"]}
+2026-11-24 22:26:09,680 INFO   ASG49BE6 Expressing "enough" with "gou": test {"type": "any_text", "texts": ["够"]}
+2026-11-24 22:26:09,680 INFO   ASG4FB55 Expressing "and then" with "yushi": test {"type": "any_word", "words": ["于是", "因此", "已经"]}
+2026-11-24 22:26:09,680 INFO   ASG4GVRX Separable verb: test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["面", "婚", "歉", "觉", "饭", "会", "澡", "歌", "舞", "泳", "步", "假", "忙", "架", "班", "课", "气", "业", "试", "离", "握手", "鞠躬", "排队", "请客", "打工", "毕业", "生病", "散步"]}, {"type": "any_word", "words": ["天", "见", "聊", "吃", "睡", "开", "洗", "跳", "唱", "帮", "请", "打", "考", "上", "下", "排", "搬", "旅游", "留学"]}]}
+2026-11-24 22:26:09,680 INFO   ASG5C89R Combining verbs with "bing": test {"type": "any_word", "words": ["并", "并且", "并而"]}
+2026-11-24 22:26:09,680 INFO   ASG6509E Explaining purpose with "wei... er...": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["为", "而"]}, {"type": "all_in_order", "parts": ["为了", "而"]}, {"type": "all_in_order", "parts": ["为着", "而"]}]}
+2026-11-24 22:26:09,680 INFO   ASG6B21A Expressing "as a result" with "jieguo": test {"type": "any_word", "words": ["结果"]}
+2026-11-24 22:26:09,680 INFO   ASG6ESWW Expressing "almost" using "chadian": test {"type": "any_text", "texts": ["差点", "差一点", "差点儿"]}
+2026-11-24 22:26:09,680 INFO   ASG6F157 Expressing "originally" with "benlai": test {"type": "any_word", "words": ["本来"]}
+2026-11-24 22:26:09,681 INFO   ASG6ZI8L Expressing "no matter" with "wulun": test {"type": "any_word", "words": ["无论", "不论", "不管", "无论如何"]}
+2026-11-24 22:26:09,681 INFO   ASG765HD Expressing "it depends" with "kan": test {"type": "any_word", "words": ["要看", "得看", "要", "得", "看"]}
+2026-11-24 22:26:09,681 INFO   ASG7AUNJ Using "zhe" when "verbing away": test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AXA", "middle": ["着"]}, {"type": "repeat", "shape": "ABXAB", "middle": ["着"]}]}
+2026-11-24 22:26:09,681 INFO   ASG7D4EC Expressing "multiples" with "bei": test {"type": "any_word", "words": ["倍"]}
+2026-11-24 22:26:09,681 INFO   ASG84RE9 Expressing fractions with "fenzhi": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["分之"]}, {"type": "any_word", "words": ["分之"]}, {"type": "all_in_order", "parts": ["分", "之"]}]}
+2026-11-24 22:26:09,681 INFO   ASG8GSXY Using "ye" and "dou" together: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["也都"]}, {"type": "all_in_order", "parts": ["也", "都"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:26:09,681 INFO   ASG8KUHG Expressing "always" with "conglai": test {"type": "any_word", "words": ["从来"]}
+2026-11-24 22:26:09,681 INFO   ASG8NM5E Expressing "never" with "conglai": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["从来", "从不", "从没", "从没有", "从未"]}, {"type": "all_in_order", "parts": ["从", "不"]}, {"type": "all_in_order", "parts": ["从", "没"]}, {"type": "all_in_order", "parts": ["从", "没有"]}, {"type": "any_text", "texts": ["从来", "从不", "从没", "从未"]}]}
+2026-11-24 22:26:09,681 INFO   ASG98FZK Using "lai" as a dummy verb: test {"type": "any_word", "words": ["来", "谁", "怎么"]}
+2026-11-24 22:26:09,681 INFO   ASG9B0M8 Doing something less with "shao": test {"type": "any_word", "words": ["少"]}
+2026-11-24 22:26:09,681 INFO   ASG9B1E3 Expressing "through" with "tongguo": test {"type": "any_text", "texts": ["通过"]}
+2026-11-24 22:26:09,681 INFO   ASGA0098 Indicating negative impact with "haide": test {"type": "any_word", "words": ["害", "害得"]}
+2026-11-24 22:26:09,681 INFO   ASGA0S4T A softer "but" with "buguo": test {"type": "any_word", "words": ["不过"]}
+2026-11-24 22:26:09,681 INFO   ASGA632B Expressing "lies in" with "zaiyu": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["在于"]}, {"type": "any_text", "texts": ["在于"]}]}
+2026-11-24 22:26:09,681 INFO   ASGATDLX Expressing "in addition" with "zaishuo": test {"type": "any_word", "words": ["再说", "了", "吧", "别", "没"]}
+2026-11-24 22:26:09,681 INFO   ASGBC7A0 Expressing "one by one" with "yi": test {"type": "all_in_order", "parts": ["一", "一"]}
+2026-11-24 22:26:09,681 INFO   ASGBPXOB Direction complement "-qilai": test {"type": "any_text", "texts": ["起来", "开始"]}
+2026-11-24 22:26:09,681 INFO   ASGBUXN7 Expressing "even if…" with "jishi": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["即使", "即便", "即或", "就算", "哪怕", "纵使", "纵然", "便是", "就是"]}, {"type": "all_in_order", "parts": ["虽然", "也"]}, {"type": "all_in_order", "parts": ["尽管", "也"]}]}
+2026-11-24 22:26:09,681 INFO   ASGBZ578 Using "lai" to connect two verb phrases: test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["用", "来"]}, {"type": "all_in_order", "parts": ["通过", "来"]}, {"type": "all_in_order", "parts": ["靠", "来"]}, {"type": "all_in_order", "parts": ["借助", "来"]}, {"type": "all_in_order", "parts": ["利用", "来"]}, {"type": "all_in_order", "parts": ["拿", "来"]}, {"type": "all_in_order", "parts": ["以", "来"]}, {"type": "all_in_order", "parts": ["从", "来"]}, {"type": "all_in_order", "parts": ["按照", "来"]}, {"type": "all_in_order", "parts": ["凭", "来"]}]}
+2026-11-24 22:26:09,681 INFO   ASGCPDSR Indicating the whole with "quan": test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["全"]}, {"type": "any_text", "texts": ["都"]}]}
+2026-11-24 22:26:09,681 INFO   ASGCWHNF Expressing various aspects with "yi fangmian": test {"type": "any_text", "texts": ["方面"]}
+2026-11-24 22:26:09,682 INFO   ASGD1LNT Expressing "within (it/them)" with "qizhong": test {"type": "any_text", "texts": ["其中"]}
+2026-11-24 22:26:09,682 INFO   ASGD3C4S Emphasizing negation with "you": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["又"]}, {"type": "any_word", "words": ["干吗", "干嘛", "干什么"]}]}
+2026-11-24 22:26:09,682 INFO   ASGD3FE5 Expressing "the other" with "lingwai": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["另"]}, {"type": "after_number", "words": ["天"]}]}
+2026-11-24 22:26:09,682 INFO   ASGD4BA3 Expressing concern with "kongpa": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["恐怕"]}, {"type": "all_in_order", "parts": ["被", "骗"]}]}
+2026-11-24 22:26:09,682 INFO   ASGD60A6 Phrases using "laishuo": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["来说"]}, {"type": "any_word", "words": ["来说"]}, {"type": "all_in_order", "parts": ["来", "说"]}]}
+2026-11-24 22:26:09,682 INFO   ASGDF1F7 Expressing "quite" with "ting": test {"type": "any_word", "words": ["挺"]}
+2026-11-24 22:26:09,682 INFO   ASGDIDAC Ending a non-exhaustive list with "shenme de": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["什么的", "啥的"]}, {"type": "any_text", "texts": ["什么的", "啥的"]}]}
+2026-11-24 22:26:09,682 INFO   ASGDK0BR Expressing "in the end" with "jiujing": test {"type": "any_word", "words": ["究竟"]}
+2026-11-24 22:26:09,682 INFO   ASGECD0E Expressing "don't need to" with "buyong": test {"type": "any_text", "texts": ["不用"]}
+2026-11-24 22:26:09,682 INFO   ASGEG2QB The "however" adverb "que": test {"type": "any_word", "words": ["却"]}
+2026-11-24 22:26:09,682 INFO   ASGELOTT Reviewing options with "ba": test {"type": "any_word", "words": ["吧"]}
+2026-11-24 22:26:09,682 INFO   ASGF273F Advanced uses of "lian": test {"type": "any_word", "words": ["连"]}
+2026-11-24 22:26:09,682 INFO   ASGFBWZL Expressing location with "zai... shang / xia / li": test {"type": "any_word", "words": ["在"]}
+2026-11-24 22:26:09,682 INFO   ASGG4BX9 Expressing "since" with "jiran": test {"type": "any_word", "words": ["既然"]}
+2026-11-24 22:26:09,682 INFO   ASGGJA6A Expressing "to be worth" doing with "zhide": test {"type": "any_text", "texts": ["值得"]}
+2026-11-24 22:26:09,682 INFO   ASGGNXVR Emphasizing the doer of an action with "you": test {"type": "any_word", "words": ["由"]}
+2026-11-24 22:26:09,682 INFO   ASGH13JY Idiomatic phrases with "zai": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["在", "上"]}, {"type": "all_in_order", "parts": ["在", "下"]}, {"type": "all_in_order", "parts": ["在", "方面"]}, {"type": "all_in_order", "parts": ["在", "中"]}]}
+2026-11-24 22:26:09,682 INFO   ASGHQRI1 Expressing "in addition" with "haiyou": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["还有"]}, {"type": "any_text", "texts": ["要", "不能", "谁", "回来", "以后"]}]}
+2026-11-24 22:26:09,682 INFO   ASGHVFRA Expressing "along with…" with "suizhe": test {"type": "any_word", "words": ["随着"]}
+2026-11-24 22:26:09,682 INFO   ASGI9WXT Advanced yes-no questions with "ma": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["吗", "嘛"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:26:09,683 INFO   ASGIVGZO Expressing "to make certain" with "qianwan": test {"type": "any_text", "texts": ["千万"]}
+2026-11-24 22:26:09,683 INFO   ASGJ1VZQ Many types of "not only... but also...": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["不仅", "不但", "不只", "不光", "不单", "不止", "非但"]}, {"type": "all_in_order", "parts": ["不", "只"]}]}
+2026-11-24 22:26:09,683 INFO   ASGJPQ0Q Assessing situations with "kanlai": test {"type": "any_text", "texts": ["看来"]}
+2026-11-24 22:26:09,683 INFO   ASGKWV6F Expressing "even" with "shenzhi": test {"type": "any_text", "texts": ["甚至"]}
+2026-11-24 22:26:09,683 INFO   ASGL90MR Expressing "due to…" with "youyu": test {"type": "any_word", "words": ["由于", "由於"]}
+2026-11-24 22:26:09,683 INFO   ASGLEVUV Negative adjectives with "-si le": test {"type": "any_word", "words": ["死", "死了"]}
+2026-11-24 22:26:09,683 INFO   ASGLKGZP Doing something more with "duo": test {"type": "any_word", "words": ["多"]}
+2026-11-24 22:26:09,683 INFO   ASGMCP9V Rhetorical questions with "nandao": test {"type": "any_word", "words": ["难道"]}
+2026-11-24 22:26:09,683 INFO   ASGMD0YY Expressing "unless" with "chufei": test {"type": "any_word", "words": ["除非", "要不然", "否则", "不然", "要不", "若不然", "不然的话", "否则的话", "要不然的话"]}
+2026-11-24 22:26:09,683 INFO   ASGMT1M1 Expressing "one of" with "zhiyi": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["之一"]}, {"type": "any_word", "words": ["之一"]}, {"type": "all_in_order", "parts": ["之", "一"]}]}
+2026-11-24 22:26:09,683 INFO   ASGMX0ZS Using "er" to explain contrasting ideas: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["而", "而是", "而不是", "不是"]}, {"type": "all_in_order", "parts": ["不", "是"]}]}
+2026-11-24 22:26:09,683 INFO   ASGN4S8O Expressing "if… then…" with "yaoshi": test {"type": "any_word", "words": ["要是", "要不是", "要", "要不", "要我说"]}
+2026-11-24 22:26:09,683 INFO   ASGNP0WV Expressing "even" with "lian" and "dou": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["连", "都"]}, {"type": "all_in_order", "parts": ["连", "也"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:26:09,683 INFO   ASGOWBSL Expressing "all" with "suoyou": test {"type": "any_text", "texts": ["所有"]}
+2026-11-24 22:26:09,683 INFO   ASGPW8PP Expressing "small quantity" with "jiu": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["就"]}, {"type": "all_of", "tests": [{"type": "any_word", "words": ["都"]}, {"type": "ends_with", "marks": ["？", "?"]}]}]}
+2026-11-24 22:26:09,683 INFO   ASGPXLP9 Expressing "must" with "dei": test {"type": "any_word", "words": ["得"]}
+2026-11-24 22:26:09,683 INFO   ASGQJJYO Expressing "just" with "gang": test {"type": "any_word", "words": ["刚", "刚刚"]}
+2026-11-24 22:26:09,683 INFO   ASGRBC43 Expressing "mistakenly think that" with "yiwei": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["以为", "以為"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:26:09,683 INFO   ASGRURCZ Expressing "not at all" with "yidianr ye bu": test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["一点", "丁点", "点儿"]}, {"type": "any_word", "words": ["也", "都"]}]}
+2026-11-24 22:26:09,683 INFO   ASGSCN01 Advanced uses of direction complement "-qilai": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["起来"]}, {"type": "all_in_order", "parts": ["起", "来"]}]}
+2026-11-24 22:26:09,683 INFO   ASGSPAKW Emphatic adverb "ke": test {"type": "any_word", "words": ["可"]}
+2026-11-24 22:26:09,683 INFO   ASGTFUD0 Events in quick succession with "yi... jiu...": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["一", "就"]}, {"type": "all_in_order", "parts": ["一", "便"]}]}
+2026-11-24 22:26:09,683 INFO   ASGTKXFR Expressing "all along" with "yuanlai": test {"type": "any_text", "texts": ["原来"]}
+2026-11-24 22:26:09,684 INFO   ASGTVEHJ Expressing "in the end" with "daodi": test {"type": "any_word", "words": ["到底"]}
+2026-11-24 22:26:09,684 INFO   ASGUD25J Coincidence with "zhenghao": test {"type": "any_word", "words": ["正好"]}
+2026-11-24 22:26:09,684 INFO   ASGUD81S Two words for "but": test {"type": "any_word", "words": ["可是", "但是", "但", "不过", "然而", "却"]}
+2026-11-24 22:26:09,684 INFO   ASGUEFAL Expressing "therefore" with "yinci": test {"type": "any_text", "texts": ["因此"]}
+2026-11-24 22:26:09,684 INFO   ASGUQUPG Emphasizing a negation with "bing": test {"type": "any_word", "words": ["并"]}
+2026-11-24 22:26:09,684 INFO   ASGW863F Expressing "although" with "jinguan": test {"type": "any_word", "words": ["尽管"]}
+2026-11-24 22:26:09,684 INFO   ASGWAR65 Expressing "had better" with "haishi": test {"type": "any_word", "words": ["还是"]}
+2026-11-24 22:26:09,684 INFO   ASGWSSQL Using "yi... wei...": test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["以"]}, {"type": "any_text", "texts": ["为", "為"]}]}
+2026-11-24 22:26:09,684 INFO   ASGZRPCK Expressing "both… and…" with "ji...you": test {"type": "any_text", "texts": ["既"]}
+2026-11-24 22:26:09,684 INFO   ASGAGDCQ Expressing completion with "le": test {"type": "any_word", "words": ["了", "女儿", "爸爸", "妈妈", "儿子", "哥哥", "姐姐", "弟弟", "妹妹", "老板", "公司"]}
+2026-11-24 22:26:09,684 INFO   ASGCI0KG Expressing close possession without "de": test {"type": "any_of", "tests": [{"type": "all_in_order", "parts": ["点", "半"]}, {"type": "any_word", "words": ["点半"]}, {"type": "all_of", "tests": [{"type": "any_word", "words": ["我", "你", "他", "她", "它", "我们", "你们", "他们", "她们", "它们", "咱们", "咱", "我家", "你家", "他家", "她家"]}, {"type": "any_word", "words": ["家", "哥哥", "姐姐", "弟弟", "妹妹", "爸爸", "妈妈", "爸", "妈", "父母", "父亲", "母亲", "爷爷", "奶奶", "外公", "外婆", "姥姥", "姥爷", "儿子", "女儿", "孩子", "丈夫", "妻子", "老公", "老婆", "先生", "太太", "爱人", "女朋友", "男朋友", "朋友", "同学", "同事", "老师", "老板", "学校", "公司", "班", "国家", "房间", "宿舍", "叔叔", "阿姨", "舅舅", "姑姑", "哥", "姐", "弟", "妹", "家人", "孙子", "孙女", "医生", "经理", "学生", "狗", "猫", "手", "眼睛", "头", "名字"]}]}]}
+2026-11-24 22:26:09,684 INFO   ASGJQPSC Placement of question words: test {"type": "any_of", "tests": [{"type": "any_word", "words": ["什么", "哪里", "哪儿", "哪", "哪个", "谁", "什么时候", "为什么", "怎么", "怎么样", "怎样", "这个", "那个", "小李", "是"]}, {"type": "all_in_order", "parts": ["这", "个"]}, {"type": "all_in_order", "parts": ["哪", "个"]}]}
+2026-11-24 22:26:09,684 INFO   ASGMJHZO Questions with "ne": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["呢", "的", "也", "吗"]}, {"type": "ends_with", "marks": ["？", "?"]}]}
+2026-11-24 22:26:09,684 INFO   ASGT97VF Expressing "would like to" with "xiang": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["想", "不会"]}, {"type": "all_in_order", "parts": ["不", "会"]}]}
+2026-11-24 22:26:09,684 INFO   ASG8VJM8 The filler word "neige": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["那个", "那個", "这个", "這個", "那么", "就是", "嗯", "呃", "额"]}, {"type": "any_word", "words": ["那个", "那", "这个", "那個", "這個"]}]}
+2026-11-24 22:26:09,684 INFO   ASGJIP2E Conceding with "ba": test {"type": "any_of", "tests": [{"type": "any_text", "texts": ["吧"]}, {"type": "any_word", "words": ["可以"]}]}
+2026-11-24 22:26:09,684 INFO   ASGM055L Expressing "already" with just "le": test {"type": "any_of", "tests": [{"type": "any_word", "words": ["了"]}, {"type": "ends_with", "marks": ["？", "?"]}, {"type": "any_word", "words": ["应该"]}]}
+2026-11-24 22:26:09,684 INFO   ASGPRGAX Actions in a row: test {"type": "all_of", "tests": [{"type": "any_text", "texts": ["回", "去", "来", "坐", "打", "买", "上", "骑", "用", "带", "拿", "到", "找", "刷", "做", "开"]}, {"type": "any_text", "texts": ["吃", "喝", "看", "买", "告诉", "做", "洗", "开", "过", "去", "来", "玩", "学", "写", "听", "睡", "见", "找", "唱", "读", "说", "打"]}]}
+2026-11-24 22:26:09,684 INFO   ASGF763H Non-exhaustive lists with "dengdeng": test {"type": "any_word", "words": ["等", "等等"]}
+2026-11-24 22:26:09,684 INFO   ASGT9Y8P Conceding a point with "shi": test {"type": "any_of", "tests": [{"type": "repeat", "shape": "AXA", "middle": ["是"]}, {"type": "repeat", "shape": "ABXAB", "middle": ["是"]}]}
+2026-11-24 22:26:09,684 INFO   ASGRJ1BI Comparing "bu" and "mei": compares ASGIPYFV, ASGAUCXK, ASGPNV3Q: A sentence counts when it negates with 不 (a habitual, future, or present action, a preference, or an adjective, e.g. 我不吃肉, 我们不饿) or with 没(有) (a past action not done, or 没有 meaning 'not have' or 'there isn't'). Other senses, such as 每 'every', 不用, or 没有 in comparisons, do not count.
+2026-11-24 22:26:09,684 INFO   ASGD88UO Comparing "yao" and "xiang": compares ASGXVEAR, ASGT97VF: A sentence counts when it uses 要 or 想 (or 想要) as a main verb or auxiliary meaning 'want' or 'would like', as in 要/想要 + noun, 要/想/想要 + verb, or 要 + noun for ordering or asking for things. It also counts when 想 means 'to miss' someone or something. Uses of 要 for 'will/be going to', 'must', or 'about to', and 想 meaning 'think', do not count.
+2026-11-24 22:26:09,685 INFO   ASGZL717 Comparing "hui," "neng," "keyi": compares ASGRHM0E, ASGW9737, ASG9PQ40, ASG6SPYK: A sentence counts when it uses 会 for a learned skill or for a prediction ("will"), 能 for ability or possibility, or 可以 (or 能) to ask for or give permission, including 不能/不可以 refusals and 可不可以/能不能 questions. Other senses of these words (e.g. 会 meaning a meeting, 能 as a noun) do not count.
+2026-11-24 22:26:09,685 INFO   ASGJFFWG Comparing "gang" and "gangcai": compares ASGQJJYO, ASGQ1KOY: A sentence counts when it uses 刚 (also 刚刚) to mean 'just' before a verb or adjective, i.e. an action or state that happened or began a moment ago, or 刚才 meaning 'just now / a moment ago' as a time word, either before the verb or as a modifier ('刚才的事'). Other senses such as 刚 meaning 'exactly/only barely' in other phrases do not count.
+2026-11-24 22:26:09,685 INFO   ASGLOS9C Comparing "cai" and "jiu": compares ASG3WTCJ, ASG9E9A6, ASGYW5RS, ASGKITRZ, ASGPW8PP: A sentence counts when it uses 才 to mean late, only after a long time or effort, only now, or only a small amount (才 + number or measure word + noun), or uses 就 to mean early, already, or only a small amount (就 + number or measure word + noun). Other senses of 就 (such as 'then' in if/then sentences, or 'exactly') and of 才 do not count.
+2026-11-24 22:26:09,685 INFO   ASGTBHBG Comparing "zai" and "you": compares ASGIZQJ2, ASGN1JR5, ASGLJM55: A sentence counts when it uses 再 for a repeated or additional action that has not happened yet (a future or desired repeat, a request, or 'do A first, then B' with 先…再), or 又 for an action or situation that has already happened again or is scheduled to recur. It does not count if 再 or 又 is used in another sense, such as 又…又… ('both… and…') or 再 in 再见 or 再…也.
+2026-11-24 22:26:09,685 INFO   ASGV55Y4 Comparing "youdian" and "yidian": compares ASGPM3MY, ASGRURCZ: A sentence counts if it uses 有点 before an adjective or verb to mean 'somewhat/a bit' (often an undesirable feeling, e.g. 有点累, 有点不舒服). It also counts if it uses 一点/点 to mean 'a little' after an adjective or verb, in comparisons or requests (慢一点, 便宜点, 重一点), as a small amount before a noun (有一点番茄酱, 有点饭), or in 一点也不/没 'not at all'. Other uses of 点 (o'clock, dot, to order) do not count.
+2026-11-24 22:26:09,685 INFO   ASG1HNBU Comparing "guanyu" and "duiyu": compares ASG49889: A sentence counts when it uses 关于 or 对于 as a preposition meaning 'about / regarding / with regard to' to introduce a topic, either as a sentence-initial topic phrase or as a modifier before a noun (关于…的 + noun). It does not count when 对 is used as a plain verb or as 'toward' (e.g. 对我很好), or when 关于 or 对于 are not introducing a topic.
+2026-11-24 22:26:09,685 INFO   ASG56QKW Comparing "benlai" and "yuanlai": compares ASG6F157, ASGTKXFR: A sentence counts when it uses 本来 for 'originally / by nature / all along' (本来就…, 本来是…的，但是…, 本来 + 不/可以…) or 原来 for 'it turns out' (realizing the truth or reason, often after 怪不得) or for 'original/former' (原来的 + Noun). Other senses of these words do not count.
+2026-11-24 22:26:09,685 INFO   ASG59C66 Comparing "li" and "cong": compares ASGI96BQ, ASGGGIW8: A sentence counts if it uses 离 to mean distance or time remaining between two places, times or events (e.g. 离公司很远, 离毕业还有几个月). It also counts if it uses 从 as a starting point: a time or event (从…开始/起, 从那以后), a place or person as the source (从包里拿, 从他身上学到), or a basis for inference (从这件事可以看出). It does not count if 离 or 从 is used in any other sense.
+2026-11-24 22:26:09,685 INFO   ASGDPS0J Comparing_"kending"_"queding"_and_“yiding": compares : A sentence counts when it uses 肯定, 确定 or 一定 in the senses this page covers. 肯定 can be a verb 'to affirm/recognize', an adjective 'affirmative/positive' (肯定的回答), or an adverb 'surely' (他肯定还没起床), and also appears in 敢肯定 'dare say for sure'. 确定 means 'to confirm/determine' or 'to be sure' (你确定吗), and as an adjective 'definite' (确定的回答). 一定 means 'must/definitely' (一定要小心) or 'certain'. Other uses of these words do not count.
+2026-11-24 22:26:09,685 INFO   ASGFNS52 Comparing "fan'er" and “xiangfan": compares : A sentence counts when it uses 反而 to mark a result that is the opposite of what was expected (often after 不但/没有...), or 相反 in the sense of 'on the contrary/opposite': as a linking adverb (A，相反，B), as 相反的 + noun, as a predicate (Subj. + 相反), or in 'A 和/跟 B 是相反的'. Other uses of 反 or 反而 in unrelated senses do not count.
+2026-11-24 22:26:09,685 INFO   ASGLNKZR Comparing "yihou" and "de shihou": compares ASGRLQGY, ASGWN185: A sentence counts if it uses 以后 after a verb phrase or clause to mean 'after (the event happens)', or 的时候 after a verb phrase or clause to mean 'when/while (the event happens)'. 以后 meaning 'in the future' in general, and other uses of 时候, do not count.
