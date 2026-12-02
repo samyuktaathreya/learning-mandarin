@@ -327,3 +327,77 @@ class SentView:
                 return False
             pos = min(ends)
         return True
+
+
+# ------------------------------------------------------------------ number readings
+
+_CN_DIGITS = "零一二三四五六七八九"
+
+
+def _read_under_10000(n: int, leading: bool) -> str:
+    out, zero = "", False
+    for value, unit in ((1000, "千"), (100, "百"), (10, "十"), (1, "")):
+        d = n // value % 10
+        if d == 0:
+            zero = bool(out)
+            continue
+        if zero:
+            out += "零"
+            zero = False
+        if not (unit == "十" and d == 1 and not out and leading):
+            out += _CN_DIGITS[d]
+        out += unit
+    return out
+
+
+def read_integer(n: int) -> str:
+    """35 → 三十五, 105 → 一百零五, 10000 → 一万 (the usual spoken reading)."""
+    if n == 0:
+        return "零"
+    groups = []
+    while n:
+        groups.append(n % 10000)
+        n //= 10000
+    out, pending_zero = "", False
+    for i in range(len(groups) - 1, -1, -1):
+        g = groups[i]
+        if g == 0:
+            pending_zero = bool(out)
+            continue
+        if out and (pending_zero or g < 1000):
+            out += "零"
+        out += _read_under_10000(g, leading=not out) + ("", "万", "亿", "万亿")[i]
+        pending_zero = False
+    return out
+
+
+def number_chars(text: str) -> list[str]:
+    """The characters a learner has to know to read a number piece, in order, without repeats.
+    Chinese numerals are taken as they are (三十五 → 三 十 五; 〇 → 零). Arabic digits are read the
+    usual way (35 → 三 十 五, 3.5 → 三 点 五); a digit string of 7+ digits or with a leading zero
+    (a phone number, 010) is read digit by digit. Years are read as numbers (2024 → 二 千 零 十 四),
+    close enough for counting which characters are new."""
+    text = unicodedata.normalize("NFKC", text)
+    out = []
+
+    def add(chars):
+        for c in chars:
+            if c not in out:
+                out.append(c)
+
+    for m in re.finditer(r"\d+(?:\.\d+)?|.", text):
+        tok = m.group()
+        if tok[0].isdigit():
+            whole, _, frac = tok.partition(".")
+            if (len(whole) > 1 and whole.startswith("0")) or len(whole) >= 7:
+                add(_CN_DIGITS[int(d)] for d in whole)
+            else:
+                add(read_integer(int(whole)))
+            if frac:
+                add("点")
+                add(_CN_DIGITS[int(d)] for d in frac)
+        elif tok == "〇":
+            add("零")
+        elif tok in NUMERAL_CHARS or tok in "两点":
+            add(tok)
+    return out

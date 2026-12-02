@@ -102,8 +102,10 @@ class Sentence(ResultsBase):
     id = Column(Integer, primary_key=True)
     key = Column(String, nullable=False, unique=True)   # sentence_key(): no punctuation/spaces
     hanzi = Column(String, nullable=False)
-    english = Column(String)
+    english = Column(String)                       # what the app shows: english_ai if set, else english_source
     english_alt = Column(JSON, default=list)
+    english_source = Column(String)                # the best source's own English (set by build_pool)
+    english_ai = Column(String)                    # AI retranslation (retranslate.py); survives build_pool
     pinyin = Column(String)
     topic = Column(String)                         # hsk-sentences-audio only
     audio = Column(String)
@@ -202,6 +204,20 @@ class RuleCheck(ResultsBase):
     ai_answer_id = Column(Integer)
 
 
+class TagCheck(ResultsBase):
+    """tag_by_rule: the verdict for one sentence and one candidate rule (yes / no). A sentence's
+    tags are rebuilt from these once every one of its candidates has a verdict."""
+    __tablename__ = "tag_checks"
+    __table_args__ = (UniqueConstraint("sentence_id", "rule_id"),)
+    id = Column(Integer, primary_key=True)
+    sentence_id = Column(Integer, ForeignKey("sentences.id"), nullable=False, index=True)
+    rule_id = Column(String, ForeignKey("rules.id"), nullable=False, index=True)
+    verdict = Column(String, nullable=False)       # yes | no
+    words = Column(JSON, default=list)
+    model = Column(String)                         # the AI model, or "shortcut"
+    ai_answer_id = Column(Integer)
+
+
 class OldHint(ResultsBase):
     """What the old pipeline already decided about a sentence (data/archived/sense_choices.csv)."""
     __tablename__ = "old_hints"
@@ -216,6 +232,92 @@ class KnownName(ResultsBase):
     __tablename__ = "known_names"
     name = Column(String, primary_key=True)
     origin = Column(String)
+
+
+# ------------------------------------------------------------- results: word meanings
+
+class WordMeaning(ResultsBase):
+    """A distinct, common meaning of a word (group_meanings.py). Every word that has been
+    grouped has at least one row; a word with no rows hasn't been grouped yet."""
+    __tablename__ = "word_meanings"
+    __table_args__ = (UniqueConstraint("word", "number"),)
+    id = Column(Integer, primary_key=True)
+    word = Column(String, nullable=False, index=True)
+    level = Column(Integer)
+    number = Column(Integer, nullable=False)       # 1, 2, … within the word
+    pinyin = Column(String)
+    meaning = Column(String)                       # short English gloss
+    decided_by = Column(String)                    # single (one definition, no AI) | ai
+    ai_answer_id = Column(Integer)
+
+
+class SentenceMeaning(ResultsBase):
+    """Which meaning of a word a sentence uses (tag_meanings.py), for words with more than one.
+    meaning 0 = a meaning group_meanings left out (rare); such sentences are dropped."""
+    __tablename__ = "sentence_meanings"
+    __table_args__ = (UniqueConstraint("sentence_id", "position"),)
+    id = Column(Integer, primary_key=True)
+    sentence_id = Column(Integer, ForeignKey("sentences.id"), nullable=False, index=True)
+    position = Column(Integer, nullable=False)     # the word's position in sentence_words
+    word = Column(String, nullable=False)
+    meaning = Column(Integer, nullable=False)
+    meanings_hash = Column(String)                 # the meaning list it was chosen from
+    model = Column(String)
+    ai_answer_id = Column(Integer)
+
+
+# ---------------------------------------------------------------- results: units (Part B)
+
+class Unit(ResultsBase):
+    """A unit of one HSK level (build_units.py; rebuilt on every run)."""
+    __tablename__ = "units"
+    id = Column(Integer, primary_key=True)
+    level = Column(Integer, nullable=False, index=True)
+    position = Column(Integer, nullable=False)     # 1, 2, … within the level
+    topic = Column(String)                         # the hsk-sentences-audio topic it started from
+    origin = Column(String, nullable=False)        # topic | rule split | leftover rule | end | vocab split
+    split_group = Column(Integer)                  # units made by one vocab split share this
+
+
+class UnitSentence(ResultsBase):
+    __tablename__ = "unit_sentences"
+    __table_args__ = (UniqueConstraint("sentence_id"),)
+    id = Column(Integer, primary_key=True)
+    unit_id = Column(Integer, ForeignKey("units.id"), nullable=False, index=True)
+    sentence_id = Column(Integer, ForeignKey("sentences.id"), nullable=False)
+    new_words = Column(JSON, default=list)         # words this sentence brings that are new in the unit
+
+
+class UnitRule(ResultsBase):
+    """The unit that introduces a rule."""
+    __tablename__ = "unit_rules"
+    rule_id = Column(String, ForeignKey("rules.id"), primary_key=True)
+    unit_id = Column(Integer, ForeignKey("units.id"), nullable=False, index=True)
+    sentences = Column(Integer)                    # its sentences in that unit (split halves together)
+
+
+class UnitWord(ResultsBase):
+    """A word (or name, or number character) first used in a unit."""
+    __tablename__ = "unit_words"
+    __table_args__ = (UniqueConstraint("level", "word"),)
+    id = Column(Integer, primary_key=True)
+    level = Column(Integer, nullable=False)
+    word = Column(String, nullable=False)
+    unit_id = Column(Integer, ForeignKey("units.id"), nullable=False, index=True)
+    of_level = Column(Boolean, default=False)      # one of this level's HSK words (counted for SENTENCES_PER_WORD)
+    sentences = Column(Integer)                    # sentences using it as a word in that unit (split halves together)
+
+
+class UnitGap(ResultsBase):
+    """Step 12's plan: a rule or word short of sentences in the unit that introduces it."""
+    __tablename__ = "unit_gaps"
+    id = Column(Integer, primary_key=True)
+    level = Column(Integer, nullable=False)
+    unit_id = Column(Integer, ForeignKey("units.id"), nullable=False, index=True)
+    kind = Column(String, nullable=False)          # rule | word
+    target = Column(String, nullable=False)        # rule id or word
+    have = Column(Integer, nullable=False)
+    needed = Column(Integer, nullable=False)       # sentences to write
 
 
 def context_example_keys(examples) -> set[str]:
@@ -278,6 +380,7 @@ class AIAnswer(CacheBase):
     input_tokens = Column(Integer)
     output_tokens = Column(Integer)
     via_batch = Column(Boolean, default=False)
+    batch_id = Column(String, index=True)          # the Message Batch it came from, if any
     created_at = Column(DateTime, default=_now)
 
 

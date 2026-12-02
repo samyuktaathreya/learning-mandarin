@@ -15,13 +15,16 @@ from .common import MAX_LEVEL, REPORTS_DIR, Run, add_common_args
 TAG_SAMPLE_SIZE = 200
 
 
-def final_tags(db) -> dict[int, set[str]]:
-    """{sentence id: rule ids}: every source's tags minus hand removals."""
+def final_tags(db, counting=False) -> dict[int, set[str]]:
+    """{sentence id: rule ids}: every source's tags minus hand removals and minus the "wrong"
+    pairs of rule_overlaps.json. counting=True (levels, units) also leaves out the general
+    rule of "redundant" pairs."""
     from .models import SentenceRule
+    from .rule_levels import apply_overlaps
     tags, removed = defaultdict(set), defaultdict(set)
     for sid, rid, source in db.query(SentenceRule.sentence_id, SentenceRule.rule_id, SentenceRule.source):
         (removed if source == "hand_remove" else tags)[sid].add(rid)
-    return {sid: rids - removed[sid] for sid, rids in tags.items()}
+    return apply_overlaps({sid: rids - removed[sid] for sid, rids in tags.items()}, counting)
 
 
 def read_label_review() -> dict:

@@ -142,8 +142,13 @@ def save(db, run, merged, rule_ids):
             s.status, s.drop_reason, s.drop_detail = "active", None, None
         if s.hanzi and s.hanzi != m["hanzi"]:
             s.split_status = None              # text changed: split again
+            s.english_ai = None                # and translate again
         for field in ("hanzi", "english", "english_alt", "pinyin", "topic", "audio", "in_trial", "is_hsa"):
             setattr(s, field, m[field])
+        s.english_source = m["english"]
+        if s.english_ai:                       # a retranslation (retranslate.py) wins over the source's
+            s.english = s.english_ai
+            s.english_alt = [e for e in [m["english"], *m["english_alt"]] if e and e != s.english_ai]
         db.flush()
         labels = set()
         for it in m["items"]:

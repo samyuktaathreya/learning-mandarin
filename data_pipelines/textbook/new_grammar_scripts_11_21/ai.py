@@ -188,7 +188,7 @@ def _cached(cache, req):
     return [Answer(r.id, parse_json_object(r.reply)) for r in rows]
 
 
-def _save(cache, run, task, model, version, input_hash, body, text, usage, via_batch=False):
+def _save(cache, run, task, model, version, input_hash, body, text, usage, via_batch=False, batch_id=None):
     parsed = parse_json_object(text)
     if parsed is None:
         run.logger.warning("%s: reply was not a JSON object: %r", task, (text or "")[:200])
@@ -196,7 +196,8 @@ def _save(cache, run, task, model, version, input_hash, body, text, usage, via_b
     cache.add(AIAnswer(task=task, model=model, prompt_version=version, input_hash=input_hash,
                        request=body, reply=text, parsed_ok=parsed is not None,
                        input_tokens=getattr(usage, "input_tokens", None),
-                       output_tokens=getattr(usage, "output_tokens", None), via_batch=via_batch))
+                       output_tokens=getattr(usage, "output_tokens", None), via_batch=via_batch,
+                       batch_id=batch_id))
     run.stats[f"{task}: AI calls made"] += 1
     run.stats["input tokens"] += getattr(usage, "input_tokens", 0) or 0
     run.stats["input tokens written to the prompt cache"] += getattr(usage, "cache_creation_input_tokens", 0) or 0
@@ -245,7 +246,17 @@ def _run_sync(run, cache, reqs):
 
 
 def _run_batch(run, cache, reqs, wait_minutes):
-    sent = []
+    # A batch from an earlier run that was stopped (or is still running) may already hold some of
+    # these requests: wait for it instead of sending (and paying for) them again.
+    pending = cache.query(AIBatch).filter_by(task=reqs[0].task, status="submitted").all() if reqs else []
+    covered = {item.get("input_hash") for b in pending for item in (b.requests or {}).values()}
+    new = [r for r in reqs if r.key not in covered]
+    if len(new) < len(reqs):
+        run.progress(f"{len(reqs) - len(new)} requests are already in a batch sent earlier; "
+                     "waiting for it instead of sending them again")
+        run.stats["requests already in an earlier batch (not sent again)"] += len(reqs) - len(new)
+    reqs = new
+    sent = list(pending)
     for chunk_start in range(0, len(reqs), BATCH_MAX_REQUESTS):
         chunk = reqs[chunk_start:chunk_start + BATCH_MAX_REQUESTS]
         items = {f"r{i}_{r.key[:24]}": r for i, r in enumerate(chunk)}
@@ -294,6 +305,12 @@ def _collect(run, cache, b: AIBatch, start: float | None = None) -> bool:
                      f"{getattr(counts, 'errored', 0)} errored{waited}")
     if info.processing_status != "ended":
         return False
+    if cache.query(AIAnswer.id).filter_by(batch_id=b.batch_id).first() is not None:
+        # already saved by an earlier run; just mark it
+        b.status, b.collected_at = "collected", datetime.now(timezone.utc)
+        cache.commit()
+        run.logger.info("batch %s was already collected; nothing saved twice", b.batch_id)
+        return True
     try:
         for entry in client.messages.batches.results(b.batch_id):
             item = (b.requests or {}).get(entry.custom_id)
@@ -304,7 +321,7 @@ def _collect(run, cache, b: AIBatch, start: float | None = None) -> bool:
                 continue
             msg = entry.result.message
             _save(cache, run, b.task, b.model, b.prompt_version, item["input_hash"],
-                  item["request"], _text(msg), msg.usage, via_batch=True)
+                  item["request"], _text(msg), msg.usage, via_batch=True, batch_id=b.batch_id)
     except Exception as e:
         run.logger.warning("batch %s: could not read results: %r", b.batch_id, e)
         return False

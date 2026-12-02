@@ -1,6 +1,9 @@
 """A4: set each sentence's level to the HSK level of its highest rule or word.
 
-- rules: every tag (label, shortcut, AI, hand), minus hand removals
+- rules: every tag (label, shortcut, AI, hand), minus hand removals, except the rules listed in
+  level_exempt_rules.json (still tagged, but they don't set the level) and the general rule of
+  the pairs in rule_overlaps.json. A rule counts at its AllSet level, raised to the lowest level
+  its filter allows (rule_levels.py: a rule whose filter needs 怎么样 counts as HSK 2).
 - words: the level of the meaning used in this sentence ("new-" levels); names, numbers and
   punctuation don't count. A word whose meaning is still undecided counts at its lowest level.
 A sentence above HSK 4 is dropped ("above HSK 4"). Only tagged sentences get a level.
@@ -10,12 +13,14 @@ No AI. Safe to rerun.
 """
 import argparse
 
-from .common import MAX_LEVEL, Run, add_common_args
+from .common import MAX_LEVEL, SCRIPT_DIR, Run, add_common_args, load_json
 from .models import Rule, Sentence, VocabEntry, results_session
+from .rule_levels import effective_rule_levels
 from .reports import final_tags, write_reports
 from .text import UNLEVELED
 
 ABOVE = f"above HSK {MAX_LEVEL}"
+LEVEL_EXEMPT_FILE = SCRIPT_DIR / "level_exempt_rules.json"   # rules tagged but not counted for level
 
 
 def main():
@@ -25,8 +30,17 @@ def main():
     run = Run("set_levels")
     with results_session() as db:
         entry_level = {e.id: e.level for e in db.query(VocabEntry).all()}
-        rule_level = {r.id: r.hsk_level for r in db.query(Rule).all()}
-        tags = final_tags(db)
+        rule_level, raised = effective_rule_levels(db)
+        titles = {r.id: r.title for r in db.query(Rule).all()}
+        for rid, old, new in raised:
+            run.progress(f"rule level raised by its filter: {titles[rid]} ({rid}): HSK {old} -> {new}")
+        run.stats["rules raised to their filter's word level (listed above)"] = len(raised)
+        exempt = {rid for rid in load_json(LEVEL_EXEMPT_FILE, {}) if not rid.startswith("_")}
+        unknown = exempt - set(rule_level)
+        if unknown:
+            run.logger.warning("level_exempt_rules.json: unknown rules %s", sorted(unknown))
+        run.stats["rules that don't count toward level"] = len(exempt & set(rule_level))
+        tags = final_tags(db, counting=True)
         sentences = (db.query(Sentence)
                      .filter((Sentence.status == "active") | (Sentence.drop_reason == ABOVE)).all())
         for s in sentences:
@@ -34,7 +48,8 @@ def main():
                 s.level = None
                 run.stats["not tagged yet (no level)"] += 1
                 continue
-            levels = [rule_level[r] for r in tags.get(s.id, ()) if r in rule_level]
+            levels = [rule_level[r] for r in tags.get(s.id, ()) if r in rule_level and r not in exempt]
+            with_exempt = max([rule_level[r] for r in tags.get(s.id, ()) if r in rule_level] or [0])
             for w in s.words:
                 if w.kind != "word":
                     continue
@@ -45,6 +60,8 @@ def main():
                                       for e in ids if e in entry_level))
                     run.stats["words with undecided meaning (lowest level used)"] += 1
             level = max(levels, default=1)
+            if with_exempt > level:
+                run.stats["sentences given a lower level because of exempt rules"] += 1
             if level > MAX_LEVEL:
                 s.status, s.drop_reason, s.drop_detail, s.level = "dropped", ABOVE, f"level {level}", None
                 run.stats[f"dropped: {ABOVE}"] += 1

@@ -2,6 +2,7 @@
 
 Nothing here imports `app`, so the helpers can be used and tested on their own.
 """
+import argparse
 import hashlib
 import json
 import logging
@@ -200,10 +201,12 @@ def add_common_args(parser, ai: bool = False, scope: bool = False):
     if ai:
         parser.add_argument("--estimate", action="store_true",
                             help="make no AI calls; count the calls needed and save nothing")
-        parser.add_argument("--batch", action="store_true",
-                            help="send AI calls through the Message Batches API (cheaper, slower)")
-        parser.add_argument("--wait", type=int, default=60,
-                            help="with --batch: minutes to wait for results before exiting (default 60)")
+        parser.add_argument("--batch", action=argparse.BooleanOptionalAction, default=True,
+                            help="send AI calls through the Message Batches API: about half price, slower "
+                                 "(the default; --no-batch sends them one by one at full price)")
+        parser.add_argument("--wait", type=int, default=120,
+                            help="batch mode: minutes to wait for results before exiting (default 120; "
+                                 "run the same command again later to collect)")
     if scope:
         parser.add_argument("--scope", choices=["trial", "all"], default="trial",
                             help="trial = krmanik/AllSet sentences only (default); all = whole pool")
