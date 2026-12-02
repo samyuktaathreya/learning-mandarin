@@ -127,7 +127,8 @@ def merge(run, items):
 
 def save(db, run, merged, rule_ids):
     existing = {s.key: s for s in db.query(Sentence).all()}
-    db.query(SentenceSource).delete()
+    written = {sid for (sid,) in db.query(SentenceSource.sentence_id).filter_by(source="written")}
+    db.query(SentenceSource).filter(SentenceSource.source != "written").delete()   # AI-written stay
     db.query(SentenceRule).filter_by(source="label").delete()
     db.flush()
     for n, (key, m) in enumerate(merged.items(), 1):
@@ -163,7 +164,7 @@ def save(db, run, merged, rule_ids):
             db.add(SentenceRule(sentence_id=s.id, rule_id=rid, source="label"))
             run.stats["label tags"] += 1
     for key, s in existing.items():
-        if key not in merged and s.status != "dropped":
+        if key not in merged and s.status != "dropped" and s.id not in written:
             s.status, s.drop_reason, s.drop_detail = "dropped", "no longer in any source", None
             run.stats["sentences no longer in any source"] += 1
     run.stats["sentences in pool"] = len(merged)

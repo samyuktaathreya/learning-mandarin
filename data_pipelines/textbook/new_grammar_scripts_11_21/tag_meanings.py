@@ -19,11 +19,11 @@ from collections import Counter
 
 from . import ai
 from .common import REPORTS_DIR, Run, add_common_args
-from .meanings import RARE_DROP_REASON, ask_numbered, er_aliases, load_choices, load_meanings, meanings_hash
+from .meanings import PART_OF_LONGER, RARE_DROP_REASON, ask_numbered, er_aliases, load_choices, load_meanings, meanings_hash
 from .models import Sentence, SentenceMeaning, VocabEntry, cache_session, results_session
 
 TASK = "tag_meanings"
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2            # 2: "P" for a word that is only part of a name or longer word
 SENTENCES_PER_REQUEST = 15
 MAX_TOKENS = 2500
 OUTPUT_TOKENS_PER_SENTENCE = 15
@@ -31,10 +31,11 @@ OUTPUT_TOKENS_PER_SENTENCE = 15
 SYSTEM = """You tag word meanings in Chinese sentences for a Mandarin learning app. For each \
 numbered sentence (Chinese, with an English translation) some of its words are listed by letter, \
 each with its numbered meanings. For every listed word, give the number of the meaning the word \
-has in this sentence, or 0 if it is used with a meaning that is not listed.
+has in this sentence, or 0 if it is used with a meaning that is not listed. If the word here is \
+only part of a name or of a longer word (上 in 上海, 本 in 日本, 生 in 生词), answer "P".
 
 Reply with one JSON object and nothing else, one entry per numbered sentence, with every listed \
-letter: {"1": {"a": 2, "b": 1}, "2": {"a": 0}}"""
+letter: {"1": {"a": 2, "b": 1}, "2": {"a": 0, "b": "P"}}"""
 
 ORDINALS = ["first", "second", "third", "fourth", "fifth"]
 
@@ -54,10 +55,12 @@ def check(it, answer):
     problems = []
     for label, _pos, word, rows, _nth in it["words"]:
         v = answer.get(label)
+        if isinstance(v, str) and v.strip().upper() == "P":
+            continue
         if isinstance(v, str) and v.strip().isdigit():
             v = int(v)
         if not isinstance(v, int) or isinstance(v, bool) or not 0 <= v <= len(rows):
-            problems.append(f"{label} ({word}): give a number from 0 to {len(rows)}")
+            problems.append(f"{label} ({word}): give a number from 0 to {len(rows)}, or \"P\"")
     return problems
 
 
@@ -105,8 +108,11 @@ def main():
                 listed.append((chr(ord("a") + i), pos, word, meanings[word], seen[word]))
                 seen[word] += 1
             item = {"sid": s.id, "hanzi": s.hanzi, "english": s.english, "words": listed, "repeats": count}
+            # a "not listed" (0) answer from prompt version 1 is asked again: version 2 can say "P"
             done = all((c := choices.get((s.id, pos))) is not None and c.word == word
-                       and c.meanings_hash == hashes[word] for _l, pos, word, _r, _n in listed)
+                       and c.meanings_hash == hashes[word]
+                       and not (c.meaning == 0 and (c.prompt_version or 1) < PROMPT_VERSION)
+                       for _l, pos, word, _r, _n in listed)
             if not done:
                 items.append(item)
         if ungrouped:
@@ -121,14 +127,15 @@ def main():
 
         def apply(it, answer, answer_id):
             for label, pos, word, rows, _nth in it["words"]:
-                v = int(answer[label])
+                raw = answer[label]
+                v = PART_OF_LONGER if isinstance(raw, str) and raw.strip().upper() == "P" else int(raw)
                 c = choices.get((it["sid"], pos))
                 if c is None:
                     c = SentenceMeaning(sentence_id=it["sid"], position=pos)
                     db.add(c)
                     choices[(it["sid"], pos)] = c
                 c.word, c.meaning, c.meanings_hash = word, v, hashes[word]
-                c.model, c.ai_answer_id = args.model, answer_id
+                c.model, c.ai_answer_id, c.prompt_version = args.model, answer_id, PROMPT_VERSION
             run.stats["sentences tagged"] += 1
 
         ask_numbered(run, cache, args, task=TASK, version=PROMPT_VERSION, model=ai.MODELS[args.model],
@@ -168,6 +175,18 @@ def main():
             wr.writerow(["sentence", "level", "hanzi", "english", "word(s) with a rare meaning", "meanings kept"])
             wr.writerows(rows)
         run.stats["rare-meaning sentences listed in reports/meanings/rare_meanings.csv"] = len(rows)
+        parts = []
+        for s in scope:
+            for w in s.words:
+                c = choices.get((s.id, w.position))
+                if c is not None and c.meaning == PART_OF_LONGER:
+                    parts.append([s.id, s.level, s.hanzi, c.word])
+        with open(out / "part_of_longer_words.csv", "w", encoding="utf-8-sig", newline="") as f:
+            wr = csv.writer(f)
+            wr.writerow(["sentence", "level", "hanzi", "word that is only part of a name or longer word"])
+            wr.writerows(parts)
+        run.stats["words that are only part of a name or longer word (not counted; "
+                  "reports/meanings/part_of_longer_words.csv)"] = len(parts)
     run.write_summary()
 
 

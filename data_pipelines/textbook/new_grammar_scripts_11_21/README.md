@@ -74,7 +74,13 @@ python -m data_pipelines.textbook.new_grammar_scripts_11_21.tag_meanings
 `group_meanings` turns each HSK 1–2 word's dictionary definitions into its distinct, common
 meanings (`reports/meanings/word_meanings.csv`). `tag_meanings` tags which meaning each HSK 1–2
 sentence uses; a sentence using a meaning that was left out as rare is dropped and listed in
-`reports/meanings/rare_meanings.csv`.
+`reports/meanings/rare_meanings.csv`; a word that is only part of a name or longer word there
+(上 in 上海) isn't counted (`reports/meanings/part_of_longer_words.csv`). Words whose meaning list
+dropped sentences are regrouped with prompt version 2 (keeps grammatical uses). `meaning_fixes.json`
+(hand-edited) removes meanings: `{"黄色": {"drop": ["porn"]}}`.
+
+A word also counts at a rule's level when the rule's filter names it and at least 80% of its
+sentences carry the rule (一下儿 and "Verbing briefly with yixia"); `set_levels` lists them.
 
 ## Part B: units
 
@@ -90,6 +96,16 @@ settings). Results go to the `units`, `unit_sentences`, `unit_rules`, `unit_word
 `unit_gaps` tables, rebuilt on every run, and to `reports/units/`:
 `units.md` (every unit: rules, new words, gaps), `checks.md` (step 15 and the AI plan's size
 and rough cost), `units.csv`, `sentences.csv`, `ai_plan.csv`.
+
+## Step 12: AI-written sentences
+
+`write_sentences` has the AI write sentences for the gaps of selected units (`--level`,
+`--units 1-5`), with English. They join the pool as the source `written` (kept by `build_pool`)
+and go through the usual steps; see the command list at the top of `write_sentences.py`.
+`write_sentences --report` checks what became of them and writes `reports/written/`
+(one row per sentence, why it failed, targets still short). Running it again without `--report`
+writes one more round (the retry) for the gaps left; after two rounds a target is given up.
+Sentences written for a word go together into the unit with the fewest new rules + new words.
 
 ## Fixing translations
 
@@ -126,7 +142,7 @@ Results: `reports/by_rule_test/` (summary.md, rules.csv, label_misses.csv, disag
 | Every AI answer | `data_pipelines/textbook/ai_cache.db` (gitignore; back it up, it costs money to recreate) |
 | Reports | `reports/` here (gitignore; rebuilt by every stage, or `python -m …reports`) |
 | Logs | `data_pipelines/textbook/debug/<script>/<time>.txt` |
-| Hand fixes | `rule_filter_fixes.json`, `tag_fixes.json`, `label_review.csv`, `level_exempt_rules.json`, `rule_overlaps.json` here (in git) |
+| Hand fixes | `rule_filter_fixes.json`, `tag_fixes.json`, `label_review.csv`, `level_exempt_rules.json`, `rule_overlaps.json`, `meaning_fixes.json` here (in git) |
 
 Hand fixes:
 

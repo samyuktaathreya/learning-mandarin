@@ -249,11 +249,13 @@ class WordMeaning(ResultsBase):
     meaning = Column(String)                       # short English gloss
     decided_by = Column(String)                    # single (one definition, no AI) | ai
     ai_answer_id = Column(Integer)
+    prompt_version = Column(Integer)               # group_meanings prompt it came from
 
 
 class SentenceMeaning(ResultsBase):
     """Which meaning of a word a sentence uses (tag_meanings.py), for words with more than one.
-    meaning 0 = a meaning group_meanings left out (rare); such sentences are dropped."""
+    meaning 0 = a meaning group_meanings left out (rare); such sentences are dropped.
+    meaning -1 = the word is only part of a name or a longer word here (上 in 上海): not counted."""
     __tablename__ = "sentence_meanings"
     __table_args__ = (UniqueConstraint("sentence_id", "position"),)
     id = Column(Integer, primary_key=True)
@@ -263,6 +265,28 @@ class SentenceMeaning(ResultsBase):
     meaning = Column(Integer, nullable=False)
     meanings_hash = Column(String)                 # the meaning list it was chosen from
     model = Column(String)
+    ai_answer_id = Column(Integer)
+    prompt_version = Column(Integer)               # tag_meanings prompt it came from
+
+
+# ------------------------------------------------------------ results: written sentences
+
+class WrittenSentence(ResultsBase):
+    """A sentence the AI wrote for a unit's gap (write_sentences.py, step 12), and what became
+    of it. Kept across build_pool reruns."""
+    __tablename__ = "written_sentences"
+    id = Column(Integer, primary_key=True)
+    sentence_id = Column(Integer, ForeignKey("sentences.id"), index=True)   # None: not saved (duplicate)
+    level = Column(Integer, nullable=False)
+    unit_position = Column(Integer)                # the unit it was written for (position at the time)
+    unit_topic = Column(String)
+    kind = Column(String, nullable=False)          # rule | word
+    target = Column(String, nullable=False)        # rule id, or word ("打#2" = meaning 2)
+    round = Column(Integer, nullable=False)        # 1, then 2 for the retry
+    hanzi = Column(String)
+    english = Column(String)
+    status = Column(String, default="written")     # written | kept | failed | pending
+    reason = Column(String)                        # why it failed / is pending
     ai_answer_id = Column(Integer)
 
 

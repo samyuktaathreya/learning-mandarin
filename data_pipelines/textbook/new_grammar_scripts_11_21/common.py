@@ -33,7 +33,7 @@ MAX_LEVEL = 4                                        # HSK 1–4
 COMMIT_EVERY = 200
 
 # Sources, best first. Where merged duplicates disagree on a field, the first wins.
-SOURCE_PRIORITY = ["hsa", "krmanik", "asg", "mandarin_hq", "tatoeba"]
+SOURCE_PRIORITY = ["hsa", "krmanik", "asg", "mandarin_hq", "tatoeba", "written"]   # written = AI (step 12)
 TRIAL_SOURCES = {"krmanik", "asg"}                   # sentences with a rule label
 
 

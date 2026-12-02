@@ -3,12 +3,12 @@
 Rules: 297 (HSK 1: 50, HSK 2: 74, HSK 3: 73, HSK 4: 100)
 Filters: hand: 4, passed: 292, too_loose: 1; rules with no filter row: 0
 
-Sentences: 55385 — active: 15172, dropped: 26115, pending: 14098
-By source (a merged sentence counts once per source): asg: 3330, hsa: 9926, krmanik: 3444, mandarin_hq: 1485, tatoeba: 40414
-Split (not dropped): ok: 15172, unknown: 14098
-Tagging (active): tagged: 3729, not tagged: 11443
-Levels (active): HSK 1: 634, HSK 2: 1426, HSK 3: 821, HSK 4: 848
-Drop reasons: rare meaning: 103, rare word: 26012
+Sentences: 55493 — active: 15355, dropped: 26040, pending: 14098
+By source (a merged sentence counts once per source): asg: 3330, hsa: 9926, krmanik: 3444, mandarin_hq: 1485, tatoeba: 40414, written: 108
+Split (not dropped): ok: 15355, unknown: 14098
+Tagging (active): tagged: 3912, not tagged: 11443
+Levels (active): HSK 1: 637, HSK 2: 1597, HSK 3: 827, HSK 4: 851
+Drop reasons: rare meaning: 25, rare word: 26015
 
 **krmanik / AllSet accuracy** (AI found each sentence's own rule): 2021/2068 (97.7%); rules below 90%: 18
 
@@ -21,6 +21,6 @@ Drop reasons: rare meaning: 103, rare word: 26012
 - [tag_sample.csv](tag_sample.csv): 200 rows — 200 random AI tags no label confirms: fill in the last column
 - [shortcuts.csv](shortcuts.csv): 5 rows — shortcuts kept, dropped or untested, and where the AI disagreed
 - [not_in_list.csv](not_in_list.csv): 14 rows — the AI saw a rule that wasn't a candidate (not_in_list), or a tag was dropped (dropped_tag)
-- [dropped_sentences.csv](dropped_sentences.csv): 26115 rows — every dropped sentence and why
+- [dropped_sentences.csv](dropped_sentences.csv): 26040 rows — every dropped sentence and why
 - [rule_coverage.csv](rule_coverage.csv): 297 rows — per rule: tagged sentences at its level (fewest first; levels 1–4)
 - [level_disagreements.csv](level_disagreements.csv): 173 rows — krmanik file level vs the wiki's hsk_2021

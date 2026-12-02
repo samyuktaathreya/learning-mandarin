@@ -89,7 +89,8 @@ def in_scope(db, args, entry_level):
     out = []
     for s in sentences:
         if "all" not in args.sources:
-            if not (("hsa" in args.sources and s.is_hsa) or ("trial" in args.sources and s.in_trial)):
+            if not (("hsa" in args.sources and s.is_hsa) or ("trial" in args.sources and s.in_trial)
+                    or ("written" in args.sources and any(x.source == "written" for x in s.sources))):
                 continue
         if args.max_word_level:
             levels = [entry_level.get(w.entry_id) or UNLEVELED for w in s.words if w.kind == "word"]
@@ -154,7 +155,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     add_common_args(parser, ai=True)
     parser.add_argument("--model", choices=sorted(ai.MODELS), default="sonnet")
-    parser.add_argument("--sources", nargs="+", choices=["hsa", "trial", "all"], default=["hsa"],
+    parser.add_argument("--sources", nargs="+", choices=["hsa", "trial", "written", "all"], default=["hsa"],
                         help="which sentences: hsk-sentences-audio (default), krmanik/AllSet trial, or all")
     parser.add_argument("--max-word-level", type=int, default=2,
                         help="only sentences whose words are all at or below this HSK level (default 2; 0 = no limit)")

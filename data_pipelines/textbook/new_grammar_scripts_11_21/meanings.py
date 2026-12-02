@@ -12,6 +12,7 @@ from collections import defaultdict
 from .common import stable_hash
 
 RARE_DROP_REASON = "rare meaning"
+PART_OF_LONGER = -1        # sentence_meanings.meaning: the word is only part of a name or longer word
 
 # Words where 儿 makes a different word (here/there/where from this/that/which): never merged.
 ER_KEEP_APART = {"这儿", "那儿", "哪儿"}
@@ -46,13 +47,16 @@ def load_choices(db):
 
 def word_token(word, sid, position, meanings, hashes, choices):
     """("打#2", True) when the meaning is known, ("打", False) when the word has several
-    meanings but this one isn't tagged (yet), ("打", True) when the word has one meaning."""
+    meanings but this one isn't tagged (yet), ("打", True) when the word has one meaning,
+    (None, True) when it is only part of a name or a longer word here (上 in 上海)."""
     rows = meanings.get(word)
     if not rows or len(rows) == 1:
         return word, True
     c = choices.get((sid, position))
     if c is None or c.word != word or c.meanings_hash != hashes[word] or not c.meaning:
         return word, False
+    if c.meaning == PART_OF_LONGER:     # 上 in 上海: not a use of the word at all
+        return None, True
     return f"{word}#{c.meaning}", True
 
 
@@ -102,9 +106,10 @@ def ask_numbered(run, cache, args, *, task, version, model, model_key, system, i
                                        meta={"group": group}))
         if args.estimate and attempt == 1:
             p_in, p_out = PRICES[model_key]
-            t_in = sum(len(r.prompt) + len(system) for r in requests) * TOKENS_PER_CHAR
-            t_out = len(items) * output_tokens_per_item
-            run.stats["estimate: requests (at most; saved answers are free)"] += len(requests)
+            new = [r for r in requests if not ai._cached(cache, r)]          # saved answers are free
+            t_in = sum(len(r.prompt) + len(system) for r in new) * TOKENS_PER_CHAR
+            t_out = sum(len(r.meta["group"]) for r in new) * output_tokens_per_item
+            run.stats["estimate: requests to send (not counting a possible retry)"] += len(new)
             run.stats["estimate: input tokens"] += int(t_in)
             run.stats["estimate: output tokens"] += int(t_out)
             dollars = (t_in * p_in + t_out * p_out) / 1e6 * (BATCH if args.batch else 1)

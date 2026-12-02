@@ -9,6 +9,10 @@
      information. Words that aren't in the word list, or have no level, are skipped (a sentence
      with such a word is dropped anyway); a test with only such words says nothing.
 
+3. A word, or one meaning of a word, counts at a rule's level when the rule's filter names the
+   word and at least 80% of the sentences using it carry the rule (raised_words), e.g. 一下儿 with
+   "Verbing briefly", or 过 as the experience marker (not 过 "to cross") with "experiences with guo".
+
 2. rule_overlaps.json (hand-edited) lists pairs of a specific rule and a general rule that gets
    tagged with it:
      "redundant": the general tag is right but says nothing more; on a sentence with both, it
@@ -102,3 +106,94 @@ def effective_rule_levels(db):
                 lv = m
         levels[r.id] = lv
     return levels, raised
+
+
+# ------------------------------------------------------------------ words raised by their rule
+
+WORD_RULE_SHARE = 0.8          # share of a word's sentences that must carry the rule
+WORD_RULE_MIN_SENTENCES = 3    # fewer sentences than this: no decision
+
+
+def raised_words(db, tags, rule_level, exempt):
+    """{item: (level, rule id, share, sentences)}: a vocabulary item counts at a rule's level when
+    the rule's filter names its word and at least WORD_RULE_SHARE of the (tagged, active)
+    sentences using it carry the rule, e.g. 一下儿 (HSK 1) and "Verbing briefly with yixia"
+    (HSK 2). An item is a word, or one meaning of a word with several ("过#3": 过 as the
+    experience marker is raised with "Expressing experiences with guo", while 过 "to cross"
+    stays HSK 1). Words are the list's spelling, with 玩儿/玩 counted as one."""
+    from sqlalchemy.orm import selectinload
+    from collections import Counter
+    from .common import strip_er
+    from .filters import all_words
+    from .meanings import er_aliases, load_choices, load_meanings, meanings_hash, word_token
+    from .models import RuleFilter, Sentence, VocabEntry
+    entries = db.query(VocabEntry).all()
+    aliases = er_aliases({e.word for e in entries})
+    canon = {e.id: aliases.get(e.word, e.word) for e in entries}
+    word_level = {}
+    for e in entries:
+        if e.level is not None:
+            w = canon[e.id]
+            word_level[w] = min(word_level.get(w, e.level), e.level)
+    meanings = load_meanings(db)
+    mean = (meanings, {w: meanings_hash(r) for w, r in meanings.items()}, load_choices(db))
+    rule_words = {}
+    for f in db.query(RuleFilter):
+        if f.rule_id in exempt or f.kind != "test" or not f.test \
+                or f.status not in ("passed", "hand", "too_loose"):
+            continue
+        ws = {strip_er(w) for w in all_words(f.test)}
+        if ws:
+            rule_words[f.rule_id] = ws
+    n_item, n_pair = Counter(), Counter()
+    q = (db.query(Sentence).options(selectinload(Sentence.words))
+         .filter(Sentence.status == "active", Sentence.tag_status == "tagged"))
+    for s in q:
+        items = set()
+        for w in s.words:
+            if w.kind != "word":
+                continue
+            word = canon.get(w.entry_id, w.text)
+            tok, _known = word_token(word, s.id, w.position, *mean)
+            if tok is not None:
+                items.add((tok, word))
+        rids = [r for r in tags.get(s.id, ()) if r in rule_words]
+        for tok, word in items:
+            n_item[tok] += 1
+            sw = strip_er(word)
+            for r in rids:
+                if sw in rule_words[r]:
+                    n_pair[(tok, word, r)] += 1
+    out = {}
+    for (tok, word, r), n in n_pair.items():
+        lw, lr = word_level.get(word), rule_level.get(r)
+        if lw is None or lr is None or lr <= lw or n_item[tok] < WORD_RULE_MIN_SENTENCES:
+            continue
+        share = n / n_item[tok]
+        if share >= WORD_RULE_SHARE and (tok not in out or lr > out[tok][0]):
+            out[tok] = (lr, r, share, n_item[tok])
+    return out
+
+
+def item_level(item, levels, raised):
+    """The level of a vocabulary item ("过#3" or "过"): its word's level, or higher if raised."""
+    base = levels.get(item.split("#")[0])
+    r = raised.get(item)
+    if base is None:
+        return r[0] if r else None
+    return max(base, r[0]) if r else base
+
+
+def word_levels(db, tags, rule_level, exempt):
+    """({word: level}, {list spelling: word}, raised): every list word's level (玩儿 and 玩 as
+    one), and the items raised_words raises (use item_level for an item's level)."""
+    from .meanings import er_aliases
+    from .models import VocabEntry
+    entries = db.query(VocabEntry).all()
+    aliases = er_aliases({e.word for e in entries})
+    levels = {}
+    for e in entries:
+        if e.level is not None and "…" not in e.word:
+            w = aliases.get(e.word, e.word)
+            levels[w] = min(levels.get(w, e.level), e.level)
+    return levels, aliases, raised_words(db, tags, rule_level, exempt)

@@ -53,11 +53,11 @@ from dataclasses import dataclass, field
 
 from . import constants as C
 from .common import REPORTS_DIR, Run, add_common_args, load_json
-from .models import (Rule, Sentence, Unit, UnitGap, UnitRule, UnitSentence, UnitWord, VocabEntry,
+from .models import (Rule, Sentence, Unit, UnitGap, UnitRule, UnitSentence, UnitWord, VocabEntry, WrittenSentence,
                      recreate_table, results_session)
 from .meanings import display, er_aliases, load_choices, load_meanings, meanings_hash, targets_for, word_token
 from .reports import final_tags
-from .rule_levels import effective_rule_levels
+from .rule_levels import effective_rule_levels, item_level, word_levels
 from .set_levels import LEVEL_EXEMPT_FILE
 from .tag_by_rule import BATCH, PRICES, TOKENS_PER_CHAR
 from .text import number_chars
@@ -478,6 +478,28 @@ class LevelBuilder:
             self.run.stats[f"L{self.L} minimum: units left below UNIT_MINIMUM (nothing to pull or merge)"] += 1
             i += 1
 
+    # ------------------------------------------------------ AI-written word sentences
+
+    def place_written_words(self, by_target):
+        """Sentences the AI wrote for a word: all of a word's sentences go together into the unit
+        with the fewest new rules + new words, at or after the latest of their minimum units."""
+        for target in sorted(by_target):
+            sids = [s for s in sorted(by_target[target]) if s in self.info and s not in self.where]
+            lows = []
+            for sid in sids:
+                f = self.floor(sid)
+                if f is None:
+                    continue
+                ti = self.tok_intro()
+                lows.append(max([f] + [ti[t] for t in self.info[sid].tokens if t in ti]))
+            if not lows or not self.units:
+                continue
+            k = min(range(max(lows), len(self.units)), key=lambda i: (self.unit_size(i), i))
+            for sid in sids:
+                self.place(sid, self.units[k])
+            self.changed()
+            self.run.stats[f"L{self.L}: AI-written word sentences placed"] += len(sids)
+
     # -------------------------------------------------------------------- step 14
 
     def unit_new_tokens(self, i):
@@ -553,7 +575,7 @@ class LevelBuilder:
             have = uses[w]
             if have < C.SENTENCES_PER_WORD:
                 out.append(("word", w, u, have, C.SENTENCES_PER_WORD - have))
-        load = [len(self.unit_new_tokens(i)) for i in range(len(self.units))]
+        load = [self.unit_size(i) for i in range(len(self.units))]     # new rules + new words
         for w in unused:
             if not self.units:
                 break
@@ -594,7 +616,8 @@ class LevelBuilder:
 
 # ------------------------------------------------------------------------- loading
 
-def load_level(db, run, L, tags, rule_level, exempt, entry_level, entry_word, known_below, mean, canon_level):
+def load_level(db, run, L, tags, rule_level, exempt, entry_level, entry_word, known_below, mean, canon_level,
+               raised_w):
     rows = (db.query(Sentence).filter(Sentence.status == "active", Sentence.tag_status == "tagged",
                                       Sentence.level == L).order_by(Sentence.id).all())
     info = {}
@@ -603,8 +626,11 @@ def load_level(db, run, L, tags, rule_level, exempt, entry_level, entry_word, kn
         for w in s.words:
             if w.kind == "word":
                 word = entry_word.get(w.entry_id, w.text)    # the list's spelling (有点儿, not 有点); 玩儿 → 玩
+                tok, known = word_token(word, s.id, w.position, *mean)   # 打#2: meaning 2 of 打
+                if tok is None:          # only part of a name or a longer word here (上 in 上海)
+                    continue
                 if word in canon_level:
-                    lv = canon_level[word]
+                    lv = item_level(tok, canon_level, raised_w)          # 过#3 can be raised, 过#1 not
                 elif w.entry_id in entry_level:
                     lv = entry_level[w.entry_id]
                 elif w.options:
@@ -613,7 +639,6 @@ def load_level(db, run, L, tags, rule_level, exempt, entry_level, entry_word, kn
                     lv = None
                 if lv is not None and lv < L:
                     continue
-                tok, known = word_token(word, s.id, w.position, *mean)   # 打#2: meaning 2 of 打
                 if not known:
                     run.stats[f"L{L}: word uses whose meaning isn't tagged yet (counted as the plain word)"] += 1
                 tokens.add(tok)
@@ -631,16 +656,22 @@ def load_level(db, run, L, tags, rule_level, exempt, entry_level, entry_word, kn
     return info
 
 
-def build_level(run, L, info, known_below, level_rules, level_words, impossible):
+def build_level(run, L, info, known_below, level_rules, level_words, impossible, written_words):
     b = LevelBuilder(run, L, info, known_below, level_rules, level_words, impossible)
     hsa = sorted(sid for sid, it in info.items() if it.is_hsa)
-    pool = {sid for sid, it in info.items() if not it.is_hsa}
+    by_target = defaultdict(set)
+    for sid, target in written_words.items():
+        if sid in info:
+            by_target[target].add(sid)
+    held = set().union(*by_target.values()) if by_target else set()
+    pool = {sid for sid, it in info.items() if not it.is_hsa and sid not in held}
     run.stats[f"L{L}: hsk-sentences-audio sentences"] = len(hsa)
     run.stats[f"L{L}: other tagged sentences (pool)"] = len(pool)
     b.start(hsa)
     b.balance()
     b.no_floor = b.place_leftover_rules(pool)
     b.place_pool(pool)
+    b.place_written_words(by_target)
     b.fix_floors()
     b.minimum_pass()
     b.vocab_splits()
@@ -813,32 +844,33 @@ def main():
         exempt = {rid for rid in load_json(LEVEL_EXEMPT_FILE, {}) if not rid.startswith("_")}
         entries = db.query(VocabEntry).all()
         entry_level = {e.id: e.level for e in entries}
-        aliases = er_aliases({e.word for e in entries})       # 玩儿 and 玩 count as one word
-        entry_word = {e.id: aliases.get(e.word, e.word) for e in entries}
-        canon_level = {}
-        for e in entries:
-            if e.level is not None and "…" not in e.word:
-                w = aliases.get(e.word, e.word)
-                canon_level[w] = min(canon_level.get(w, e.level), e.level)
-        run.stats["words with and without 儿 counted as one"] = len(aliases)
         tags = final_tags(db, counting=True)                # overlap pairs applied
+        # 玩儿 and 玩 count as one word; a word whose sentences nearly all carry a harder rule
+        # counts at that rule's level (rule_levels.raised_words)
+        canon_level, aliases, raised_w = word_levels(db, tags, rule_level, exempt)
+        entry_word = {e.id: aliases.get(e.word, e.word) for e in entries}
+        run.stats["words with and without 儿 counted as one"] = len(aliases)
+        run.stats["words raised to their rule's level"] = len(raised_w)
         meanings = load_meanings(db)
         mean = (meanings, {w: meanings_hash(r) for w, r in meanings.items()}, load_choices(db))
         sentence_level = dict(db.query(Sentence.id, Sentence.level).filter(
             Sentence.level.isnot(None), Sentence.status == "active"))
+        written_words = {w.sentence_id: w.target for w in db.query(WrittenSentence).filter(
+            WrittenSentence.kind == "word", WrittenSentence.sentence_id.isnot(None))}
         builders, known_words_by_level = {}, {}
         carried = set()                                   # tokens used by lower levels' units
         for L in range(1, args.max_level + 1):
             known_below = {w for w, lv in canon_level.items() if lv < L} | carried
             known_words_by_level[L] = known_below
             level_rules = sorted(r for r, lv in rule_level.items() if lv == L and r not in exempt)
-            level_words = {x for w, lv in canon_level.items() if lv == L for x in targets_for(w, meanings)}
+            level_words = {x for w in canon_level for x in targets_for(w, meanings)
+                           if item_level(x, canon_level, raised_w) == L}
             info = load_level(db, run, L, tags, rule_level, exempt, entry_level, entry_word, known_below, mean,
-                              canon_level)
+                              canon_level, raised_w)
             impossible = unreachable_rules(L, level_rules, tags, rule_level, exempt, sentence_level)
             run.progress(f"HSK {L}: {len(info)} sentences, {len(level_rules)} rules, "
                          f"{len(level_words)} words (one per meaning)")
-            b = build_level(run, L, info, known_below, level_rules, level_words, impossible)
+            b = build_level(run, L, info, known_below, level_rules, level_words, impossible, written_words)
             builders[L] = b
             carried |= set(b.tok_intro())
         save(db, builders)

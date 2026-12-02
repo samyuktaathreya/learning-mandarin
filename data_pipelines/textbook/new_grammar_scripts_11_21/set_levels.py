@@ -15,7 +15,8 @@ import argparse
 
 from .common import MAX_LEVEL, SCRIPT_DIR, Run, add_common_args, load_json
 from .models import Rule, Sentence, VocabEntry, results_session
-from .rule_levels import effective_rule_levels
+from .rule_levels import effective_rule_levels, raised_words
+from .meanings import display, er_aliases, load_choices, load_meanings, meanings_hash, word_token
 from .reports import final_tags, write_reports
 from .text import UNLEVELED
 
@@ -41,6 +42,16 @@ def main():
             run.logger.warning("level_exempt_rules.json: unknown rules %s", sorted(unknown))
         run.stats["rules that don't count toward level"] = len(exempt & set(rule_level))
         tags = final_tags(db, counting=True)
+        raised_w = raised_words(db, tags, rule_level, exempt)
+        meanings = load_meanings(db)
+        for item, (lv, rid, share, n) in sorted(raised_w.items()):
+            run.progress(f"word level raised by its rule: {display(item, meanings)} -> HSK {lv} ({share:.0%} of "
+                         f"its {n} sentences carry {titles.get(rid, rid)})")
+        run.stats["words or meanings raised to their rule's level (listed above)"] = len(raised_w)
+        entries = db.query(VocabEntry).all()
+        aliases = er_aliases({e.word for e in entries})
+        entry_word = {e.id: aliases.get(e.word, e.word) for e in entries}
+        mean = (meanings, {w: meanings_hash(r) for w, r in meanings.items()}, load_choices(db))
         sentences = (db.query(Sentence)
                      .filter((Sentence.status == "active") | (Sentence.drop_reason == ABOVE)).all())
         for s in sentences:
@@ -54,7 +65,11 @@ def main():
                 if w.kind != "word":
                     continue
                 if w.entry_id in entry_level:
-                    levels.append(entry_level[w.entry_id] or UNLEVELED)
+                    lv = entry_level[w.entry_id] or UNLEVELED
+                    tok, _k = word_token(entry_word.get(w.entry_id, w.text), s.id, w.position, *mean)
+                    if tok in raised_w:                      # 过#3, 一下儿: raised by its rule
+                        lv = max(lv, raised_w[tok][0])
+                    levels.append(lv)
                 elif w.options:
                     levels.append(min((entry_level[e] or UNLEVELED) for ids in w.options.values()
                                       for e in ids if e in entry_level))
